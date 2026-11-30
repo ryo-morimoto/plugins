@@ -1,0 +1,11 @@
+[
+ {"level": "issue", "name": ""},
+ {"level": "issue", "name": "応答時間を測る。"},
+ {"level": "project", "name": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろを確認する"},
+ {"level": "issue", "name": "同じ請求を判定する"},
+ {"level": "issue", "name": "検索の改善"},
+ {"level": "issue", "name": "山田さんがログインする"},
+ {"level": "sub-issue", "name": "請求の照合を自動化する下準備", "parent": "請求の照合を自動化する"},
+ {"level": "issue", "name": "検索の応答時間を測る"},
+ {"level": "issue", "name": "どの部署でも使える帳票を数える"}
+]
