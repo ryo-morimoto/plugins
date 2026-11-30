@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pr-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PR のレビューで、気づきの整理、優先づけの案、コメントの下書き、独立した確認までを助ける。投稿は承認後に人が行う。",
   "license": "MIT",
   "keywords": [
