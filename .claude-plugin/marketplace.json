@@ -46,6 +46,12 @@
       "description": "課題やバグ報告を理解し評価する記録を下書きする。報告者の主張と確かめた証拠を分け、判断は人に任せる",
       "source": "./plugins/issue-understanding",
       "category": "development"
+    },
+    {
+      "name": "shaping-linear-work",
+      "description": "Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する",
+      "source": "./plugins/shaping-linear-work",
+      "category": "productivity"
     }
   ]
 }

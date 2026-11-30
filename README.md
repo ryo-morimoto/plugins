@@ -14,6 +14,7 @@
 | [skill-tuning](plugins/skill-tuning/README.md) | skill の指示が振る舞いを変えているかを測り、効いていない指示を削る |
 | [rust-perf-surgery](plugins/rust-perf-surgery/README.md) | Rust の性能改善を、システムの指標で測り、振る舞いが変わらないことを証明しながら進める |
 | [issue-understanding](plugins/issue-understanding/README.md) | 課題やバグ報告を理解し評価する記録を下書きする。報告者の主張と確かめた証拠を分け、判断は人に任せる |
+| [shaping-linear-work](plugins/shaping-linear-work/README.md) | Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する |
 <!-- plugins:end -->
 
 plugin の使い方は、それぞれの README を見てください。

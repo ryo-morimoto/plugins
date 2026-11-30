@@ -47,7 +47,7 @@ PR のレビューで、チームのメンタルモデル（システムの作�
 | --- | --- | --- |
 | 1 資産 1 plugin | 採用 | 部分的に入れられ、起動の取り違えも増えない |
 | 判断系（maintainer-judgment、tellman-naming、sizing-upfront-design）を 1 つに | 不採用 | 共通なのは目的だけで、データも外部の場所も共有しない |
-| Linear を扱う day-plan と shaping-linear-work を 1 つに | 保留（公開するかの判断待ち） | 同じ外部の場所を扱い、shaping-linear-work の hook が day-plan の書き込みも検査する |
+| Linear を扱う day-plan と shaping-linear-work を 1 つに | 保留（day-plan は未公開。shaping-linear-work は単独で公開） | 同じ外部の場所を扱い、shaping-linear-work の hook が day-plan の書き込みも検査する |
 | 全部を 1 つに | 不採用 | 使わない skill まで入り、起動の取り違えが増える |
 | 文字数の検査（`check_limits.py`）を共通化 | 見送り | 同じものが 2 つの skill にあるが、食い違いはまだ起きていない（原則 9） |
 
