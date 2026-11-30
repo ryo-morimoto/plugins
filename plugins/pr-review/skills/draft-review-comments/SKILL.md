@@ -61,6 +61,12 @@ python3 <skill>/scripts/resolve-permalinks.py --repo <リポジトリのパス> 
 3. 確認役の指摘は、**根拠になっているか、関連しているかを、自分で確かめてから**取り込みます。
 4. 取り込むときは、新しい版（rev-002 以降）にします。`reason_quote` に、人の言葉を書きます。
 
+   ```
+   python3 -I <skill>/scripts/write-records.py revise --store <記録の置き場所> --pull <owner/repo#番号> --finding <気づきの id> --body-file <本文のファイル> [--reason-quote "<人の言葉の原文>"] [--changed-by agent:<名前>]
+   ```
+
+   版の番号、時刻、`references`（本文の固定リンクから）は、スクリプトが計算します。`reason_quote` は、人が指摘したときだけ渡し、`evaluator` や自分の訂正のときは、省きます（`null` になります）。固定リンクではない URL が本文にあるときは、`--external URL=full|summary|unverified` で、読んだ範囲を渡します。書いたあとに検査し、通らなければ、書いたファイルを消して止まります。
+
 ### 6. 承認を求める
 
 下書きを人に見せ、承認を求めます。複数の点に違和感があり、承認か差し戻しかを一度に決めにくいときは、文や語句ごとにコメントしてもらいます。
