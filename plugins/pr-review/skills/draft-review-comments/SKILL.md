@@ -46,13 +46,25 @@ python3 <skill>/scripts/resolve-permalinks.py --repo <リポジトリのパス> 
 
 人が決めたら、assessment を記録します。
 
+```
+python3 -I <skill>/scripts/write-records.py assess --store <記録の置き場所> --pull <owner/repo#番号> --finding <気づきの id> --action <share|ask|analyze|change> --importance <high|mid|low> [--blocking] --intent-quote "<人の言葉の原文>" [--premise-quote "<人の言葉の原文>"] [--assessed-by <名前>]
+```
+
+人が決めた値だけを渡します（既定の値はありません）。
+
 - `intent_quote`（何を実現したいか）と `premise_quote`（そう考える前提）は、**人の言葉の原文**を、言い換えずに書きます。
 - 人が言葉にしていなければ、書かずに、聞きます。
 - 却下するときは、気づきの `dismissed_reason` に、人の言葉の原文を 1 回だけ書きます（`references/records.md` の記入例）。
 
 ### 4. 下書きを作る
 
-`references/rules.md` の 3 部形式で書きます。**1 つの指摘を、1 つのコメントにします。** draft と rev-001 を記録します。コメント本文に引用する固定リンクは、rev-001 の `references` にも書きます。
+`references/rules.md` の 3 部形式で書きます。**1 つの指摘を、1 つのコメントにします。** draft と rev-001 を記録します。
+
+```
+python3 -I <skill>/scripts/write-records.py draft --store <記録の置き場所> --pull <owner/repo#番号> --finding <気づきの id> [--assessment <assessment の id>] --body-file <本文のファイル> [--changed-by agent:<名前>]
+```
+
+気づきに assessment が 1 つだけなら、`--assessment` は省けます。コメント本文に引用する固定リンクは、`references` に、スクリプトが写します。
 
 ### 5. 確認する
 
@@ -77,7 +89,13 @@ python3 <skill>/scripts/render-review-html.py <下書きの Markdown> --out <HTM
 
 作った HTML を開き、文にカーソルを合わせて 💬 を押すか、語句を選んでコメントします。「Copy for AI」で、コメントを Markdown として書き出せるので、それを受け取って新しい版（rev-002 以降）を作ります。HTML には下書きの内容が入るので、公開の場所には置きません。
 
-人が承認したら、その版の `approved_by` と `approved_at` を埋めます。**承認されていない版は、投稿に進みません。** 版は、承認の 2 つの欄を `null` で作り、承認されたら、2 つを同時に書き込みます。
+人が承認したら、その版の `approved_by` と `approved_at` を埋めます。**承認されていない版は、投稿に進みません。**
+
+```
+python3 -I <skill>/scripts/write-records.py approve --store <記録の置き場所> --pull <owner/repo#番号> --finding <気づきの id> [--draft <下書きの id>] [--rev <版>] --approved-by <承認した人>
+```
+
+人が承認したときだけ実行します。2 つの欄は、同時に、1 回だけ書けます（すでに承認された版には、書けません）。`--rev` を省くと、最新の版です。却下（`dismissed_reason`）と、投稿の記録は、まだスクリプトがありません。
 
 ### 7. 記録を検査する
 
