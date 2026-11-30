@@ -6,7 +6,17 @@ claude plugin install pr-review@ryo-morimoto-plugins --scope user
 ```
 
 - `ryo-morimoto/plugins` の形は、内部で SSH（`git@github.com:…`）で clone されました。SSH の鍵が無い環境では、失敗する可能性があります。HTTPS の URL での追加は、試していません。
-- skill の自動起動（質問から、自動で選ばれるか）と、`evaluator` の実際の呼び出しは、未確認です。
+- skill の自動起動（質問から、自動で選ばれるか）は、未確認です。`evaluator` の呼び出しは、2026-11-20 に、3 回動いて、独立した確認の結果が返りました。
+
+更新するときは、次の 2 つを順に実行し、Claude Code を再起動します（2026-11-30 に、0.1.0 から 0.2.0 への更新で確認しました）。
+
+```
+claude plugin marketplace update ryo-morimoto-plugins
+claude plugin update pr-review@ryo-morimoto-plugins
+```
+
+- **版を上げていない変更は、更新で届きません。** 版は、`.claude-plugin/plugin.json` と `plugin.json` の 2 か所です。
+- 更新で置き換わるのは、その plugin の写しだけでした。他の plugin の版は、変わりませんでした。
 
 # pr-review
 
@@ -112,6 +122,6 @@ python3 -m unittest discover -s plugins/pr-review/tests -v
 14. （解決済み）pr-tour の実物の JSON 書き出し（2026-11-20、4 件）で、取り込み、検査、`code` の照合が通った。合成データとの違いと、実物で未確認の形（`side: left`、複数行の選択、複数行の本文、CRLF）は、`references/intake.md` に書いた。
 15. 3 部形式の適用範囲が、「中くらい以上」に限られる読み替えになっており、低めの指摘の書き方が未定義。この読み替えは、作者の解釈。 着手の条件: 低めの指摘を、実際に下書きするとき。
 16. `evaluator` の「読み取り専用」は文章上の指示で、`tools` に Bash が含まれるため、書き込みを機械的には防いでいない。論文や記事を取得する手段もなく、外部の根拠は `unverifiable` になる。 着手の条件: 2 つ目のツールで、実際に使うとき。
-17. skill の自動起動と、`evaluator` の呼び出しは、実際には試していない（インストールと skill の読み込みは、確認した）。Python は、3.9.6、3.14.10、3.15.2 でテストが通ることを確認した（それ以外は未確認）。
+17. skill の自動起動は、実際には試していない（インストール、skill の読み込み、`evaluator` の呼び出しは、確認した）。Python は、3.9.6、3.14.10、3.15.2 でテストが通ることを確認した（それ以外は未確認）。
 
 ライセンス: MIT（リポジトリの根の `LICENSE`）
