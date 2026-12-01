@@ -1,7 +1,7 @@
 {
   "name": "work-design",
   "version": "0.1.0",
-  "description": "作業の設計を、道具に依存しない4つの責務に分ける。structuring（要素と関係を取り出す）、shaping（責務と境界を設計する）、fitting（環境の中で今回の範囲を取捨する）、betting（賭ける・続ける・やめるを決める）。",
+  "description": "作業の設計のうち、評価で効果を確かめた2つの責務。structuring（要素と関係を取り出す）、shaping（責務と境界を設計する）。",
   "author": {
     "name": "Ryo Morimoto"
   },
@@ -9,8 +9,7 @@
     "shaping",
     "shape-up",
     "requirements",
-    "design",
-    "betting"
+    "design"
   ],
   "license": "MIT"
 }

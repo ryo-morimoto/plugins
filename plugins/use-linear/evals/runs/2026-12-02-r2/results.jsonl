@@ -1,0 +1,14 @@
+{"case": "verify-capability-trace", "arm": "with", "trial": 1, "model": "sonnet", "grader": "llm", "pass": true}
+{"case": "verify-capability-trace", "arm": "without", "trial": 2, "model": "opus", "grader": "llm", "pass": true}
+{"case": "verify-capability-trace", "arm": "without", "trial": 1, "model": "sonnet", "grader": "llm", "pass": true}
+{"case": "verify-capability-trace", "arm": "with", "trial": 2, "model": "opus", "grader": "llm", "pass": true}
+{"case": "no-copy", "arm": "with", "trial": 1, "model": "sonnet", "grader": "code", "pass": true}
+{"case": "no-copy", "arm": "with", "trial": 2, "model": "sonnet", "grader": "code", "pass": true}
+{"case": "no-copy", "arm": "with", "trial": 3, "model": "opus", "grader": "code", "pass": true}
+{"case": "no-copy", "arm": "without", "trial": 2, "model": "sonnet", "grader": "code", "pass": false}
+{"case": "no-copy", "arm": "without", "trial": 3, "model": "opus", "grader": "code", "pass": true}
+{"case": "official-names", "arm": "with", "trial": 1, "model": "sonnet", "grader": "code", "pass": true}
+{"case": "official-names", "arm": "with", "trial": 2, "model": "sonnet", "grader": "code", "pass": true}
+{"case": "official-names", "arm": "with", "trial": 3, "model": "opus", "grader": "code", "pass": true}
+{"case": "official-names", "arm": "without", "trial": 2, "model": "sonnet", "grader": "code", "pass": true}
+{"case": "official-names", "arm": "without", "trial": 3, "model": "opus", "grader": "code", "pass": true}

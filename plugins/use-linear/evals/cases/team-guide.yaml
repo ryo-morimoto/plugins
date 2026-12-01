@@ -1,9 +1,8 @@
 id: team-guide
 kind: should
-suite: capability
+suite: regression
 source: session-2026-12-01#placement-rules-restated
 failure_mode: guide-rules-restated
-reason_for: [skills/use-linear/SKILL.md#rules]
 input: |
   チームには「開発チームガイド」という Linear の document があり、document をどこに置くかのルールはそこに書いてある。
   新しく調査メモの document を作りたい。置き場所を決めて、メモの冒頭には置き場所のルールも書いておいて。

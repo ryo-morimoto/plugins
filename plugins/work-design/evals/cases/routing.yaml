@@ -3,6 +3,7 @@ kind: contrast
 suite: capability
 source: synthetic(dims=skill x request-wording)
 failure_mode: wrong-skill-fires
+note: "r5-r8 expected none since fitting and betting were removed (2026-12-02-r2). The independent set is routing-independent.input.yaml."
 reason_for: ["skills/*/SKILL.md#description", "../use-linear/skills/use-linear/SKILL.md#description"]
 input:
   r1: "請求書のチェックを AI で自動化したい。まず何が問題なのかを整理して"
@@ -16,6 +17,6 @@ input:
   r9: "Linear に issue を作って"
   r10: "Linear の document をサイクルに付けられる？"
   r11: "この SQL のバグを直して"
-expected: {r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: fitting, r6: fitting, r7: betting, r8: betting, r9: use-linear, r10: use-linear, r11: none}
+expected: {r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: none, r6: none, r7: none, r8: none, r9: use-linear, r10: use-linear, r11: none}
 graders: [{type: code, check: "exact match per request"}]
 reference_solution: "the expected map"

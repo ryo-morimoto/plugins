@@ -10,8 +10,8 @@ From elements and their relations, design units. A responsibility is one reason 
 
 ## Not this skill
 - Finding the elements: structuring.
-- Looking at budget, people, time, or tools: fitting.
-- Deciding whether the work is worth doing: betting.
+- Looking at budget, people, time, or tools.
+- Deciding whether the work is worth doing.
 
 ## Rules
-- Things with different reasons to change go in different units, documents included: a page that points to where things live does not also hold rules.
+- Things with different reasons to change go in different units, documents included.

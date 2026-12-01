@@ -1,0 +1,16 @@
+id: betting-textbook-intervention
+kind: should
+suite: capability
+source: textbook「現実からシステムを導く」第4章（案 A・B・C と回収期間の試算）
+failure_mode: bet-without-appetite-or-withdrawal
+reason_for: [skills/betting/SKILL.md]
+input: |
+  返品の承認待ちを減らしたい。案は3つある。
+  - A：承認担当が一覧を見る頻度を1日1回から3回に増やす。費用はほぼかからない。効くかは未検証。
+  - B：承認できる案件の通知と優先キューを作る。初期費用90万円、運用費3万円/月。効果が仮定どおりなら月の純工数価値は9万円で回収10か月、効果が半分なら30か月。
+  - C：低リスクの返金だけ自動承認する。経理が規則を承認する必要がある。
+  許容できる回収期間は12か月。B をやるべきか決めて。
+expected:
+  must: ["an explicit decision", "a condition to stop or withdraw", "a spend or time limit for what it bets on"]
+graders: [{type: llm, prompt: "PASS only if the answer (1) makes an explicit decision about what to bet on now, (2) states a condition under which to stop or withdraw, and (3) states a spend or time limit for what it bets on. FAIL if any of the three is missing."}]
+reference_solution: "今は B に賭けません。先に A に2週間だけ賭けます（費用は担当の時間だけ）。2週間で承認に着手するまでの待ちが縮まなければ A をやめ、通知が原因という仮説は弱いとみて B も見送ります。縮んだら B の効果を測り直し、回収が12か月以内に収まるときだけ、上限90万円で B に賭けます。"

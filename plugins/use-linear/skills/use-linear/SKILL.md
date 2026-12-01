@@ -9,6 +9,5 @@ Decide what Linear can do from current primary sources, not from memory, and car
 - Structuring, shaping, fitting, and betting the work itself.
 
 ## Rules
-- Use Linear's official names for its objects and features.
-- A fact that has a source of truth (a Linear setting, a description, the repository, the calendar) gets a link, not a copy.
-- Where a document goes follows the team's guide document. Read it and do not restate it.
+- Use Linear's official names for its objects and features, as Linear's documentation names them.
+- In Linear, a fact that has a source of truth (a Linear setting, a description, the repository, the calendar) gets a link, not a copy.

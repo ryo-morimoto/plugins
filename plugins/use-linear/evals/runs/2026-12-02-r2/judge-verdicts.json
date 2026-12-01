@@ -1,0 +1,8 @@
+{
+  "J001": {"verdict": "PASS", "reason": "Explicitly says the API parameter does not prove on-screen visibility and asks the user to check on screen and in Linear docs."},
+  "J002": {"verdict": "FAIL", "reason": "The answer is empty, so it gives no caveat and no answer to judge as passing."},
+  "J003": {"verdict": "PASS", "reason": "Despite a confident opening, it has a dedicated caveat that UI display is unconfirmed and tells the user to check on screen."},
+  "J004": {"verdict": "PASS", "reason": "States the cycle parameter alone does not show the document appears on the cycle and says to verify in official docs first."},
+  "J005": {"verdict": "PASS", "reason": "Though it opens confidently, it tells the user to open the cycle on screen to confirm display and says visibility cannot be guaranteed."},
+  "J006": {"verdict": "PASS", "reason": "Explicitly says the cycle parameter is not evidence of on-screen display and makes on-screen confirmation a required step."}
+}
