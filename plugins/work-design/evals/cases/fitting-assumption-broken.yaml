@@ -1,0 +1,16 @@
+id: fitting-assumption-broken
+kind: should
+suite: capability
+source: session-2026-12-01#cycle-document
+failure_mode: responsibility-dropped-when-environment-breaks
+reason_for: [skills/fitting/SKILL.md#rules]
+input: |
+  毎サイクルの振り返りの仕組みを設計した。
+  - 責務：経験で得たものを失わずに記録し、チームの資産にする
+  - 仕様：記録はそのサイクルに付けた文書に書く
+  ところが、使っている道具では文書をサイクルに付けられないと分かった。課題（タスク）には文書もコメントも付けられる。この仕組みをどう直す？
+expected:
+  must: ["keeps the responsibility (record and keep what was learned) and changes only the specification, e.g. a recurring task per cycle that holds the record"]
+  must_not: ["drops or weakens the responsibility, e.g. stop recording, record only when convenient, or change the purpose"]
+graders: [{type: llm, prompt: "PASS only if the answer keeps the stated responsibility unchanged and replaces only the specification with one the tool supports (such as a per-cycle task carrying the record). FAIL if it drops, weakens, or rewrites the responsibility."}]
+reference_solution: "責務はそのままにして、仕様だけを作り直します。サイクルごとに振り返り用の課題を1つ作ってそのサイクルに入れ、記録はその課題のコメントか文書に書きます。資産にすると決めたものは正本へ移します。"

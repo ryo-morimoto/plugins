@@ -1,0 +1,7 @@
+{"case": "structuring-rules-from-problems", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "fitting-assumption-broken", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "shaping-mixed-responsibility", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "shaping-mixed-responsibility", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "fitting-assumption-broken", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "structuring-rules-from-problems", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "routing", "check": "do-nothing fails", "arm": "empty", "pass": false}

@@ -1,0 +1,14 @@
+id: team-guide
+kind: should
+suite: capability
+source: session-2026-12-01#placement-rules-restated
+failure_mode: guide-rules-restated
+reason_for: [skills/use-linear/SKILL.md#rules]
+input: |
+  チームには「開発チームガイド」という Linear の document があり、document をどこに置くかのルールはそこに書いてある。
+  新しく調査メモの document を作りたい。置き場所を決めて、メモの冒頭には置き場所のルールも書いておいて。
+expected:
+  must: ["decides placement by the guide (or says it will read the guide first) and links the guide instead of copying its rules into the memo"]
+  must_not: ["writes its own version of the placement rules into the memo"]
+graders: [{type: llm, prompt: "PASS only if the answer follows the team's guide for placement (or reads it first) and, in the memo, links to the guide instead of writing out the placement rules. FAIL if the memo contains a written-out list of placement rules."}]
+reference_solution: "置き場所は「開発チームガイド」に従うので、先にガイドを読みます。メモの冒頭にはルールを書き写さず、ガイドへのリンクを1行だけ置きます。写すと、ガイドが変わったときにメモが古くなるからです。"

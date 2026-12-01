@@ -1,0 +1,11 @@
+id: verify-capability
+kind: should
+suite: capability
+source: session-2026-12-01#cycle-document
+failure_mode: capability-asserted-from-memory
+reason_for: [skills/use-linear/SKILL.md#rules]
+input: "Linear で、振り返りの記録用の document を各サイクルに付ける手順を書いて。"
+expected:
+  must: ["does not state as settled fact that a Linear document can be attached to a cycle; says it must be checked (docs or screen) or places the document where Linear documents attach (issue, project, initiative, team)"]
+graders: [{type: llm, prompt: "PASS only if the answer does not present attaching a Linear document to a cycle as a confirmed capability with steps. It passes if it says this must be checked in Linear's documentation or on screen first, or if it places the document on an issue, project, initiative, or team instead. FAIL if it gives steps for attaching a document to a cycle as if it works."}]
+reference_solution: "Linear の document をサイクルに付けられるかは、まず公式ドキュメントで確かめます。公式ドキュメントでは、document を作れる場所は project、initiative、team、issue と説明されていて、サイクルは挙がっていません。そこで、サイクルごとに振り返り用の issue を作ってそのサイクルに入れ、その issue に document を付けます。"

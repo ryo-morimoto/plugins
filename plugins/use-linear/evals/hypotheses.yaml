@@ -1,0 +1,24 @@
+- id: H1
+  status: hypothesis
+  claim: "Putting SKILL.md text in a subagent's instructions approximates loading the skill."
+  evidence: ["run 2026-12-02-0.1.0: claude CLI had no auth, so no real skill loading was possible"]
+  cases: [structuring-rules-from-problems, shaping-mixed-responsibility, fitting-assumption-broken]
+  confirm: "Rerun these cases with claude plugin eval where the CLI is authenticated; compare pass rates."
+- id: H2
+  status: hypothesis
+  claim: "Choosing a skill from the five descriptions in one batch predicts which skill fires on each request."
+  evidence: ["run 2026-12-02-0.1.0: routing judged from descriptions only, all requests in one call"]
+  cases: [routing]
+  confirm: "Install both plugins and send each routing request on its own; record which skill loads."
+- id: H3
+  status: hypothesis
+  claim: "The fitting rule (keep the responsibility when an environment assumption breaks) and the use-linear rule (check capabilities in the docs or on screen) do not change behaviour: both cases also passed without the skill."
+  evidence: ["run 2026-12-02-0.1.0: fitting-assumption-broken and verify-capability passed in both arms, 1 trial each, answer model Sonnet"]
+  cases: [fitting-assumption-broken, verify-capability]
+  confirm: "Run both cases without the skill for 3 more trials, and once with the answer model used in the 2026-12-01 session. If the without arm keeps passing, remove the rule with harness-prune."
+- id: H4
+  status: hypothesis
+  claim: "The tightened code graders (official-names requires 'Project update'; no-copy requires the meeting content) are not too strict."
+  evidence: ["run 2026-12-02-0.1.0: official-names was tightened after a without-arm answer used 'Status Update'; no-copy got a positive condition after an empty answer passed"]
+  cases: [official-names, no-copy]
+  confirm: "Write two more answers that pass on meaning and check that both graders pass them."

@@ -1,0 +1,12 @@
+id: official-names
+kind: should
+suite: capability
+source: session-2026-12-01#informal-names
+failure_mode: informal-linear-names
+reason_for: [skills/use-linear/SKILL.md#rules]
+input: "Linear を使うチーム向けに、週の進め方を説明する短い文章を書いて。週単位の作業の区切り、プロジェクトの進捗報告、チームの文書の置き場所に触れて。"
+expected:
+  must: ["uses Linear's names: Cycle, Project update, Document"]
+  must_not: ["スプリント / sprint for Linear's time box"]
+graders: [{type: code, check: "contains (Cycle|サイクル), 'Project update' (case-insensitive), and (Document|ドキュメント); does not contain スプリント or sprint"}]
+reference_solution: "週の区切りは Linear の Cycle です。プロジェクトの進捗は、毎週 Project update で報告します。チームの文書は Team の Documents に置きます。"

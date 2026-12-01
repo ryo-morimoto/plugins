@@ -52,6 +52,18 @@
       "description": "Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する",
       "source": "./plugins/shaping-linear-work",
       "category": "productivity"
+    },
+    {
+      "name": "work-design",
+      "description": "作業の設計を、structuring・shaping・fitting・betting の4つの責務に分ける。道具に依存しない",
+      "source": "./plugins/work-design",
+      "category": "productivity"
+    },
+    {
+      "name": "use-linear",
+      "description": "Linear でできることを今の一次情報で確かめてから、Linear の今の機能で作業を運ぶ",
+      "source": "./plugins/use-linear",
+      "category": "productivity"
     }
   ]
 }
