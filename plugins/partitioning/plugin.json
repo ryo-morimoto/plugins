@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "partitioning",
+  "version": "0.1.0",
+  "description": "Decide responsibilities, boundaries and properties for modules (contracts), business domains (bounded contexts) and organizations (decision rights), each starting from a different one of the three, then check every design with one shared test: each responsibility and each property belongs to exactly one unit.",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "modularity",
+    "ddd",
+    "organization",
+    "responsibility"
+  ]
+}

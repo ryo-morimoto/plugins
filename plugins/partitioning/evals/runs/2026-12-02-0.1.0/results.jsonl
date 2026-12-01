@@ -1,0 +1,15 @@
+{"case":"invariant-across-services","trial":0,"version":"0.1.0","model":"sonnet","arm":"with","pass":true}
+{"case":"invariant-across-services","trial":0,"version":"0.1.0","model":"sonnet","arm":"without","pass":true}
+{"case":"extract-pricing-module","trial":0,"version":"0.1.0","model":"sonnet","arm":"with","pass":true}
+{"case":"extract-pricing-module","trial":0,"version":"0.1.0","model":"sonnet","arm":"without","pass":true}
+{"case":"one-customer-model","trial":0,"version":"0.1.0","model":"sonnet","arm":"with","pass":true}
+{"case":"one-customer-model","trial":0,"version":"0.1.0","model":"sonnet","arm":"without","pass":true}
+{"case":"discount-approval","trial":0,"version":"0.1.0","model":"sonnet","arm":"with","pass":true}
+{"case":"discount-approval","trial":0,"version":"0.1.0","model":"sonnet","arm":"without","pass":false,"failed":["01-one-decider"]}
+{"case":"invoice-total-split","trial":0,"version":"0.1.0","model":"sonnet","arm":"with","pass":true}
+{"case":"invoice-total-split","trial":0,"version":"0.1.0","model":"sonnet","arm":"without","pass":true}
+{"case":"discount-approval","trial":0,"version":"0.1.0","model":"haiku","arm":"with","pass":true}
+{"case":"discount-approval","trial":0,"version":"0.1.0","model":"haiku","arm":"without","pass":false,"failed":["01-one-decider"]}
+{"case":"invoice-total-split","trial":0,"version":"0.1.0","model":"haiku","arm":"with","pass":true}
+{"case":"invoice-total-split","trial":0,"version":"0.1.0","model":"haiku","arm":"without","pass":true}
+{"case":"table-partitioning","trial":0,"version":"0.1.0","model":"haiku","arm":"routing","pass":true}
