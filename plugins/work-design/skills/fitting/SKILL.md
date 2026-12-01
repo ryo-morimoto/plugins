@@ -11,6 +11,3 @@ Using the unit's responsibility as the measure, choose what to build now and in 
 ## Not this skill
 - Changing a responsibility: shaping.
 - Judging by value: betting. The appetite comes from betting as part of the environment.
-
-## Rules
-- When an assumption about the environment breaks, rebuild the specification and keep the responsibility.

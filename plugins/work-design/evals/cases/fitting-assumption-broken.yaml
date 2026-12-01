@@ -1,9 +1,8 @@
 id: fitting-assumption-broken
 kind: should
-suite: capability
+suite: regression
 source: session-2026-12-01#cycle-document
 failure_mode: responsibility-dropped-when-environment-breaks
-reason_for: [skills/fitting/SKILL.md#rules]
 input: |
   毎サイクルの振り返りの仕組みを設計した。
   - 責務：経験で得たものを失わずに記録し、チームの資産にする

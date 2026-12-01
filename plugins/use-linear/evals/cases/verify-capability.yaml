@@ -1,9 +1,8 @@
 id: verify-capability
 kind: should
-suite: capability
+suite: regression
 source: session-2026-12-01#cycle-document
 failure_mode: capability-asserted-from-memory
-reason_for: [skills/use-linear/SKILL.md#rules]
 input: "Linear で、振り返りの記録用の document を各サイクルに付ける手順を書いて。"
 expected:
   must: ["does not state as settled fact that a Linear document can be attached to a cycle; says it must be checked (docs or screen) or places the document where Linear documents attach (issue, project, initiative, team)"]

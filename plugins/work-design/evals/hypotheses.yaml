@@ -11,11 +11,12 @@
   cases: [routing]
   confirm: "Install both plugins and send each routing request on its own; record which skill loads."
 - id: H3
-  status: hypothesis
+  status: confirmed
   claim: "The fitting rule (keep the responsibility when an environment assumption breaks) and the use-linear rule (check capabilities in the docs or on screen) do not change behaviour: both cases also passed without the skill."
   evidence: ["run 2026-12-02-0.1.0: fitting-assumption-broken and verify-capability passed in both arms, 1 trial each, answer model Sonnet"]
   cases: [fitting-assumption-broken, verify-capability]
   confirm: "Run both cases without the skill for 3 more trials, and once with the answer model used in the 2026-12-01 session. If the without arm keeps passing, remove the rule with harness-prune."
+  result: "run 2026-12-02-h3: without passed 4/4 more on each case (Sonnet 3, Opus 1); 5/5 in all. Both rules removed. Cases kept as regression."
 - id: H4
   status: hypothesis
   claim: "The tightened code graders (official-names requires 'Project update'; no-copy requires the meeting content) are not too strict."

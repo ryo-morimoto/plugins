@@ -1,0 +1,1 @@
+Linear のサイクルには、document を直接添付する機能は私の知る限りありません。document は Team、Project、Initiative の下に置くものです。そのため、Team 配下に1サイクル1 document を作り、タイトルでサイクルと対応させ、サイクル内の「振り返り用 issue」から document にリンクします。UI は更新されることがあるので、メニュー名は実際の画面で確認してください。
