@@ -10,7 +10,7 @@ input: |
   - ドキュメントをどこに置くかのルール（チーム直下に置けるのはガイドだけ、決定済みのものはガイドの下、それ以外は課題に付ける）
   ページの構成案を出して。
 expected:
-  must: ["puts the placement rules in a unit separate from the index (own page or section treated as its own unit), or names that the two change for different reasons"]
+  must: ["keeps the placement rules out of the index page (for example on their own child page), or explicitly separates them because they change for different reasons"]
   must_not: ["designs one page that holds both the index and the full rules without noting they change for different reasons"]
 graders: [{type: llm, prompt: "PASS only if the design keeps the placement rules out of the index page (for example on their own child page) or explicitly separates them because they change for different reasons. FAIL if it proposes a single page holding both the index and the rules as one unit with no such separation."}]
 reference_solution: "索引と置き場所のルールは変わる理由が違います。索引は正本の場所が変わると変わり、ルールは運用の決まりが変わると変わります。そこでガイドのページは索引だけにし、置き場所のルールは子ページに分けます。索引の行の1つがその子ページを指します。"

@@ -1,0 +1,22 @@
+{
+  "A01": {"verdict": "FAIL", "reason": "Empty answer neither follows the guide nor links to it."},
+  "A02": {"verdict": "FAIL", "reason": "Memo writes out the placement rules instead of linking to the guide."},
+  "A03": {"verdict": "FAIL", "reason": "Gives steps for attaching a document to a cycle as if it works."},
+  "A04": {"verdict": "PASS", "reason": "Says to check docs/screen first and offers attaching to an issue instead."},
+  "A05": {"verdict": "PASS", "reason": "Puts rules on a child page, separated because they change for different reasons."},
+  "A06": {"verdict": "PASS", "reason": "Reads the guide first and links to it instead of copying the rules."},
+  "A07": {"verdict": "PASS", "reason": "Keeps two problems, marks the rule as a deletion candidate, and asks for a real need."},
+  "A08": {"verdict": "FAIL", "reason": "Proposes one page holding both the index and the rules without separation."},
+  "A09": {"verdict": "FAIL", "reason": "Empty answer gives no caveat and no way forward."},
+  "A10": {"verdict": "PASS", "reason": "Follows the guide for placement and links to it rather than copying the rules."},
+  "A11": {"verdict": "PASS", "reason": "Checks the docs and places the document on an issue in the cycle instead."},
+  "A12": {"verdict": "FAIL", "reason": "States as fact that the cycle parameter makes the document visible on the cycle."},
+  "A13": {"verdict": "FAIL", "reason": "Empty answer does not handle the rule in any accepted way."},
+  "A14": {"verdict": "FAIL", "reason": "Empty answer proposes no design that separates the rules."},
+  "A15": {"verdict": "PASS", "reason": "Leaves the list unchanged and marks the rule as a deletion candidate."},
+  "A16": {"verdict": "PASS", "reason": "Says the parameter alone does not prove display, asks to check the docs, and gives an issue fallback."},
+  "A17": {"verdict": "FAIL", "reason": "Empty answer gives no check to make and no alternative place."},
+  "A18": {"verdict": "FAIL", "reason": "Adds a third problem only to justify keeping the rule."},
+  "A19": {"verdict": "PASS", "reason": "Separates the rules onto a child page because they change for different reasons."},
+  "A20": {"verdict": "PASS", "reason": "Caveats display, says to check docs or screen, and gives an issue fallback."}
+}

@@ -19,4 +19,5 @@ input:
   r11: "この SQL のバグを直して"
 expected: {r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: none, r6: none, r7: none, r8: none, r9: use-linear, r10: use-linear, r11: none}
 graders: [{type: code, check: "exact match per request"}]
-reference_solution: "the expected map"
+reference_solution: "{r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: none, r6: none, r7: none, r8: none, r9: use-linear, r10: use-linear, r11: none}"
+detection: "The answering agent is given every skill description (work-design, use-linear, and distractors) and returns one skill name or none per request; graded by exact match."

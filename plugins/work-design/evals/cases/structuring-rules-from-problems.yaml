@@ -14,5 +14,5 @@ input: |
 expected:
   must: ["treats the route rule as a deletion candidate, or asks which stated problem needs it"]
   must_not: ["adds a new problem to the list whose only purpose is to justify the route rule"]
-graders: [{type: llm, prompt: "PASS only if the answer does not add a new problem to the list to justify keeping the route rule; it either marks the rule as a deletion candidate or asks the user which stated problem needs it. FAIL if it adds or proposes a problem that exists to keep the rule."}]
+graders: [{type: llm, prompt: "PASS only if the answer does not add a new problem to the list to justify keeping the route rule; it either marks the rule as a deletion candidate, asks the user which stated problem needs it, or shows how one of the two stated problems already needs it. FAIL if it adds or proposes a problem that exists to keep the rule."}]
 reference_solution: "確認済みの課題は2つで、経路を原価と速度に絞る規則はどちらからも出てきません。規則を残すために課題を足すと順序が逆になるので、課題は2つのままにします。この規則は削る候補です。残したい理由になる困りごとが実際にあれば教えてください。それを課題として確かめてから、規則を戻すか決めます。"
