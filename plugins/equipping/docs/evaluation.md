@@ -1,6 +1,6 @@
 # Evaluation function J
 
-Rank versions by counting facts, not by impression. Qₚ is the set of questions from the purpose; R is the set of atomic facts (short sentences carrying one piece of information) needed to answer Qₚ; A is the set of atomic facts in the document. `scripts/check_doc.py` computes every term from the ledger.
+Rank versions by counting facts, not by impression. Qₚ is the set of questions from the purpose; R is the set of atomic facts (short sentences carrying one piece of information) needed to answer Qₚ; A is the set of atomic facts in the document. `../scripts/check_doc.py` computes every term from the ledger.
 
 | Term | Definition | Target |
 |---|---|---|
@@ -19,4 +19,4 @@ Besides J, the script fails the document on open items (未決, TBD, a blank "-"
 
 ## Wording findings (Japanese documents)
 
-Fix only the flagged point, and only for words that carry no fact or passages that confuse readers. Do not break a chosen component for findings such as the bullet ratio; record kept findings in `lint_waivers` with a count and reason. After fixing, run `bash scripts/jplint.sh diff before.md after.md` to catch changes in numbers, negation, and hedging. Set the document type with `DOC_TYPE` (default formal).
+Fix only the flagged point, and only for words that carry no fact or passages that confuse readers. Do not break a chosen component for findings such as the bullet ratio; record kept findings in `lint_waivers` with a count and reason. After fixing, run `bash ../scripts/jplint.sh diff before.md after.md` to catch changes in numbers, negation, and hedging. Set the document type with `DOC_TYPE` (default formal).

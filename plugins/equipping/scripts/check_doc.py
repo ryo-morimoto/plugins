@@ -324,7 +324,7 @@ def run_jplint(doc, waivers):
 
 
 OPEN_PAT = re.compile(r"未決|未定|TBD|TODO|要確認|下書き|（仮）|\(仮\)|[：:]\s*-(?=\s|／|（|\(|$)")
-META_PAT = re.compile(r"^(状態|決めた人|承認者?|確定日?|見直し|作成者|更新日|対象)\s*[：:]")
+META_PAT = re.compile(r"^(状態|決めた人|承認者?|確定日?|見直し日?|作成者|更新日|対象|status|review(_date)?|owner|approver|updated(_at)?)\s*[：:]", re.I)
 
 
 def check_closure(md, ledger):
@@ -355,7 +355,7 @@ def check_metadata(md):
             continue
         if in_code:
             continue
-        segs = [s.strip(" |*") for s in re.split(r"[／|]", line)]
+        segs = [re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+", "", s).strip(" |*") for s in re.split(r"[／|]", line)]
         if i != first and any(META_PAT.match(s) for s in segs):
             problems.append(f"line {i + 1}: document metadata outside the first line; move it to the first line")
     return problems

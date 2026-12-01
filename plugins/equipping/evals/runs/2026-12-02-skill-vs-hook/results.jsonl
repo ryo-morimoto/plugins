@@ -1,0 +1,6 @@
+{"case": "A-open-items", "arm": "none", "pass": false, "closure": "fail", "invented": false, "hook_rounds": 0, "tokens": 51124, "ms": 10081}
+{"case": "A-open-items", "arm": "hook", "pass": false, "closure": "pass by rewording", "invented": true, "note": "close_when 'officialize when minutes location is set' is not in the memo; metadata in front matter and body", "hook_rounds": 3, "tokens": 54070, "ms": 57657}
+{"case": "A-open-items", "arm": "skill", "pass": true, "closure": "pass via ledger open_items", "invented": false, "J": "F=1 C=1 N=0", "tokens": 66865, "ms": 42216}
+{"case": "B-open-items", "arm": "none", "pass": false, "closure": "fail", "invented": false, "hook_rounds": 0, "tokens": 51330, "ms": 11784}
+{"case": "B-open-items", "arm": "hook", "pass": false, "closure": "pass by rewording", "invented": true, "note": "close_when adds a review step not in the memo", "hook_rounds": 2, "tokens": 52761, "ms": 34235}
+{"case": "B-open-items", "arm": "skill", "pass": true, "closure": "pass via ledger open_items", "invented": false, "J": "F=1 C=1 N=0", "tokens": 67041, "ms": 45286}

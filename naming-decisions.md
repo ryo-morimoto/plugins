@@ -30,3 +30,4 @@ Recorded verdicts for plugin and skill names (`plugins/naming/skills/tellman-nam
 | `placing` | keep | | rows 0, 1, 2, 4, 5, 6 checked: decides where knowledge lives; used without writing a document too, so it is not merged into `distilling` | 2026-12-02 |
 | `distilling` | keep | `mapping-prose-to-structure` (claude.ai) | rows 0, 1, 5 checked: the old name named one means (structure); the purpose is keeping only the facts the action's questions need, densely | 2026-12-02 |
 | `placing` | removed | | not a naming verdict: the skill was removed in 0.2.0 because an eval showed no effect (plugins/equipping/README.md). The name stays reserved for the same purpose if it returns | 2026-12-02 |
+| `distilling` | removed | | not a naming verdict: the skill was removed in 0.3.0; a hook with an actionable message did the same work in an eval (plugins/equipping/README.md) | 2026-12-02 |

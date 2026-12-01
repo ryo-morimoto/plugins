@@ -3,7 +3,7 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "skills/distilling/scripts/check_doc.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts/check_doc.py"
 spec = importlib.util.spec_from_file_location("check_doc", SCRIPT)
 check_doc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_doc)
@@ -31,6 +31,23 @@ class Metadata(unittest.TestCase):
     def test_scattered_fails(self):
         problems = check_doc.check_metadata("# 題\n\n見直し：2026-12-15")
         self.assertEqual(len(problems), 1)
+
+
+class MetadataGaps(unittest.TestCase):
+    """Misses seen in the 2026-12-02 hook eval."""
+
+    def test_review_date_with_suffix(self):
+        self.assertEqual(len(check_doc.check_metadata("# 題\n\n見直し日: 2027-03-01")), 1)
+
+    def test_list_item(self):
+        self.assertEqual(len(check_doc.check_metadata("# 題\n\n- 見直し日: 2027-03-01")), 1)
+
+    def test_front_matter_keys(self):
+        md = "---\ntitle: 題\nstatus: draft\nreview_date: 2027-03-01\n---\n# 題"
+        self.assertEqual(len(check_doc.check_metadata(md)), 2)
+
+    def test_body_table_label_without_colon_passes(self):
+        self.assertEqual(check_doc.check_metadata("状態：確定\n\n| 対象 | 本番 |\n|---|---|"), [])
 
 
 class MetadataInCode(unittest.TestCase):

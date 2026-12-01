@@ -4,3 +4,9 @@
   evidence: ["copy-vs-link and no-added-mechanism passed in both arms (run 2026-12-02, subagents, 1 trial)"]
   cases: [copy-vs-link, no-added-mechanism]
   confirm: "Rerun both cases with a long prior conversation as context, 3 trials per arm, with claude plugin eval once the CLI is authenticated."
+- id: H2
+  status: hypothesis
+  claim: "A hook message that names the failure only makes agents reword items past the check and invent closing conditions; a message that lists the allowed actions and forbids rewording and invention does not."
+  evidence: ["v1 message: 2/2 reworded and invented (runs/2026-12-02-skill-vs-hook); v2 message: 0/2 (runs/2026-12-02-hook-v2); subagents, 1 trial each"]
+  cases: [A-open-items, B-open-items]
+  confirm: "Run A-open-items and B-open-items with claude plugin eval, 3 trials, once the CLI is authenticated."

@@ -1,15 +1,15 @@
 {
   "name": "equipping",
-  "version": "0.2.0",
-  "description": "Stop a document people or agents act on until a deterministic check passes: rendering, the evaluation function J (fidelity, coverage, no mechanisms the source lacks), open items, metadata position, and Japanese wording.",
+  "version": "0.3.0",
+  "description": "Block a Linear document save that hands readers undecided items or scattered metadata, with a message that says what to do and forbids rewording or invention. Includes the full document check (rendering, evaluation function J, Japanese wording) to run by hand.",
   "author": {
     "name": "Ryo Morimoto"
   },
   "keywords": [
     "documentation",
-    "single-source-of-truth",
-    "technical-writing",
-    "knowledge-management"
+    "linear",
+    "hooks",
+    "technical-writing"
   ],
   "license": "MIT"
 }

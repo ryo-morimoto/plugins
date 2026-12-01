@@ -55,7 +55,7 @@
     },
     {
       "name": "equipping",
-      "description": "人やエージェントが行動のときに読む文書を、描画・評価関数 J・未決・言い回しの決定的な検査が合格するまで渡さない",
+      "description": "Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す",
       "source": "./plugins/equipping",
       "category": "productivity"
     }

@@ -15,7 +15,7 @@
 | [rust-perf-surgery](plugins/rust-perf-surgery/README.md) | Rust の性能改善を、システムの指標で測り、振る舞いが変わらないことを証明しながら進める |
 | [issue-understanding](plugins/issue-understanding/README.md) | 課題やバグ報告を理解し評価する記録を下書きする。報告者の主張と確かめた証拠を分け、判断は人に任せる |
 | [shaping-linear-work](plugins/shaping-linear-work/README.md) | Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する |
-| [equipping](plugins/equipping/README.md) | 人やエージェントが行動のときに読む文書を、描画・評価関数 J・未決・言い回しの決定的な検査が合格するまで渡さない |
+| [equipping](plugins/equipping/README.md) | Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す |
 <!-- plugins:end -->
 
 plugin の使い方は、それぞれの README を見てください。
