@@ -1,0 +1,59 @@
+"""Checks of check_doc.py that need no browser or npm (closure, metadata, J gates)."""
+import importlib.util
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "skills/distilling/scripts/check_doc.py"
+spec = importlib.util.spec_from_file_location("check_doc", SCRIPT)
+check_doc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check_doc)
+
+
+class Closure(unittest.TestCase):
+    def test_open_items_fail(self):
+        md = "状態：下書き／確定日：-\n\n本文は TBD"
+        self.assertEqual(len(check_doc.check_closure(md, None)), 3)
+
+    def test_declared_open_item_passes(self):
+        md = "状態：下書き"
+        ledger = {"open_items": [{"text": "状態：下書き", "close_when": "4 人が合意した日に確定へ"}]}
+        self.assertEqual(check_doc.check_closure(md, ledger), [])
+
+    def test_code_and_link_titles_ignored(self):
+        md = "```\nTODO\n```\n[TODO の一覧](https://example.com)"
+        self.assertEqual(check_doc.check_closure(md, None), [])
+
+
+class Metadata(unittest.TestCase):
+    def test_first_line_passes(self):
+        self.assertEqual(check_doc.check_metadata("状態：確定／見直し：2026-12-15\n\n本文"), [])
+
+    def test_scattered_fails(self):
+        problems = check_doc.check_metadata("# 題\n\n見直し：2026-12-15")
+        self.assertEqual(len(problems), 1)
+
+
+class Gates(unittest.TestCase):
+    def ledger(self, source):
+        return {
+            "questions": [{"id": "q1", "q": "誰がリードか", "answer": "A", "needs": ["f1"]}],
+            "facts": [{"id": "f1", "quote": "A がリード", "supported": True}],
+            "mechanisms": [{"id": "m1", "quote": "記録する", "kind": "record", "source": source}],
+        }
+
+    def rep(self):
+        return {"_located": [{"top": 10, "unit": "u1", "tag": "p", "occurrences": 1}],
+                "page_height_px": 800, "visible_chars": 100}
+
+    def test_sourced_mechanism_passes(self):
+        j = check_doc.score_j(self.ledger("開発フロー"), self.rep())
+        self.assertEqual(j["verdict"], "pass")
+
+    def test_unsourced_mechanism_fails_n_gate(self):
+        j = check_doc.score_j(self.ledger(None), self.rep())
+        self.assertFalse(j["gates"]["N=0"])
+        self.assertEqual(j["verdict"], "fail")
+
+
+if __name__ == "__main__":
+    unittest.main()

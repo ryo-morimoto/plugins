@@ -52,6 +52,12 @@
       "description": "Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する",
       "source": "./plugins/shaping-linear-work",
       "category": "productivity"
+    },
+    {
+      "name": "equipping",
+      "description": "行動する時点で正しい知識を最小の総コストで持てるよう、知識の置き場所を決め（placing）、文書には目的の問いに効く事実だけを書いて検査する（distilling）",
+      "source": "./plugins/equipping",
+      "category": "productivity"
     }
   ]
 }
