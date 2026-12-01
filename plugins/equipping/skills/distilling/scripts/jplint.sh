@@ -39,7 +39,7 @@ case "${args[0]:-}" in
   check)
     f="$(realpath "${args[1]}")"
     echo "=== textlint ==="
-    (cd "$CACHE" && npx --no-install textlint --format compact "$f")
+    (cd "$CACHE" && npx --no-install textlint --format compact "$f"); echo "textlint_exit=$?"
     echo; echo "=== yomiyasu_lint (doc-type=$DOC_TYPE) ==="
     (cd "$(dirname "$f")" && python3 -I "$YOMI/yomiyasu_lint.py" --doc-type "$DOC_TYPE" "$(basename "$f")")
     echo; echo "=== natural-japanese lint ==="

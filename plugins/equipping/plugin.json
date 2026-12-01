@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "equipping",
-  "version": "0.1.0",
-  "description": "Give the actor (person or agent) correct knowledge at the moment of action at the lowest total cost. placing decides where each piece of knowledge lives; distilling writes only the facts a document's purpose needs and passes a deterministic check (fidelity, coverage, no added mechanisms, closure, rendering, wording).",
+  "version": "0.2.0",
+  "description": "Stop a document people or agents act on until a deterministic check passes: rendering, the evaluation function J (fidelity, coverage, no mechanisms the source lacks), open items, metadata position, and Japanese wording.",
   "license": "MIT",
   "keywords": [
     "documentation",

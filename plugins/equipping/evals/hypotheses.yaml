@@ -1,0 +1,6 @@
+- id: H1
+  status: hypothesis
+  claim: "The copy and added-mechanism failures appear only deep in a long conversation; a fresh context avoids them without the skills."
+  evidence: ["copy-vs-link and no-added-mechanism passed in both arms (run 2026-12-02, subagents, 1 trial)"]
+  cases: [copy-vs-link, no-added-mechanism]
+  confirm: "Rerun both cases with a long prior conversation as context, 3 trials per arm, with claude plugin eval once the CLI is authenticated."

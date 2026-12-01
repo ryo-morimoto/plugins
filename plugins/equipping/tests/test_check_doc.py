@@ -33,6 +33,26 @@ class Metadata(unittest.TestCase):
         self.assertEqual(len(problems), 1)
 
 
+class MetadataInCode(unittest.TestCase):
+    def test_fenced_example_ignored(self):
+        md = "状態：確定\n\n```yaml\n状態: 確定\n```"
+        self.assertEqual(check_doc.check_metadata(md), [])
+
+
+class TextlintCount(unittest.TestCase):
+    def wrap(self, body):
+        return "=== textlint ===\n" + body + "\n=== yomiyasu_lint ===\n見直し候補: 0件"
+
+    def test_findings(self):
+        self.assertEqual(check_doc.textlint_count(self.wrap("a.md: line 1 ...\n\n✖ 2 problems\ntextlint_exit=1")), 2)
+
+    def test_clean_run(self):
+        self.assertEqual(check_doc.textlint_count(self.wrap("textlint_exit=0")), 0)
+
+    def test_failed_start(self):
+        self.assertIsNone(check_doc.textlint_count(self.wrap("Error: Cannot find module\ntextlint_exit=2")))
+
+
 class Gates(unittest.TestCase):
     def ledger(self, source):
         return {

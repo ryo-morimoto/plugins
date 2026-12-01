@@ -151,10 +151,17 @@ LOCATE_JS = """
     if (!el) return null;
     const unit = el.closest(unitSel) || el;
     if (!unit.dataset.unit) unit.dataset.unit = 'u' + Math.random().toString(36).slice(2, 8);
+    // A prose paragraph counts by sentence; cells, list items, and labels count as one unit
+    let uid = unit.dataset.unit;
+    if (unit.tagName === 'P') {
+      const text = norm(unit.textContent);
+      const pos = Math.max(text.indexOf(nq), 0);
+      uid += ':' + (text.slice(0, pos).match(/[。．！？]|[.!?](?=\\s)/g) || []).length;
+    }
     const r = el.getBoundingClientRect();
     const body = norm(document.body.innerText);
     const occ = body.split(nq).length - 1;
-    return {top: r.top + window.scrollY, unit: unit.dataset.unit, tag: unit.tagName.toLowerCase(), occurrences: occ};
+    return {top: r.top + window.scrollY, unit: uid, tag: unit.tagName.toLowerCase(), occurrences: occ};
   });
 }
 """
@@ -263,6 +270,16 @@ def score_j(ledger, rep, viewport_h=800):
     }
 
 
+def textlint_count(out):
+    """Findings in the textlint section, 0 when it ran clean, None when it failed to run."""
+    sec = out.split("=== textlint ===", 1)[-1].split("=== yomiyasu", 1)[0]
+    m = re.search(r"(\d+) problems?", sec)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"textlint_exit=(\d+)", sec)
+    return 0 if m and m.group(1) == "0" else None
+
+
 def run_jplint(doc, waivers):
     script = Path(__file__).resolve().parent / "jplint.sh"
     res = {"ran": False, "counts": {}, "problems": []}
@@ -279,8 +296,11 @@ def run_jplint(doc, waivers):
                          "natural_japanese": "=== natural-japanese lint ==="}.items():
         if marker not in out:
             res["problems"].append(f"jplint {name} did not run")
-    m = re.search(r"(\d+) problems?", out)
-    res["counts"]["textlint"] = int(m.group(1)) if m else 0
+    n = textlint_count(out)
+    if n is None:
+        res["problems"].append("jplint textlint did not run (no problem count and a non-zero exit)")
+    else:
+        res["counts"]["textlint"] = n
     m = re.search(r"見直し候補: (\d+)件", out)
     if m:
         res["counts"]["yomiyasu"] = int(m.group(1))
@@ -328,8 +348,13 @@ def check_metadata(md):
     """Check that document metadata (status, approval, review date, ...) is not outside the first line."""
     lines = md.splitlines()
     first = next((i for i, l in enumerate(lines) if l.strip()), 0)
-    problems = []
+    problems, in_code = [], False
     for i, line in enumerate(lines):
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
         segs = [s.strip(" |*") for s in re.split(r"[／|]", line)]
         if i != first and any(META_PAT.match(s) for s in segs):
             problems.append(f"line {i + 1}: document metadata outside the first line; move it to the first line")

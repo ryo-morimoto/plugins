@@ -55,7 +55,7 @@
     },
     {
       "name": "equipping",
-      "description": "行動する時点で正しい知識を最小の総コストで持てるよう、知識の置き場所を決め（placing）、文書には目的の問いに効く事実だけを書いて検査する（distilling）",
+      "description": "人やエージェントが行動のときに読む文書を、描画・評価関数 J・未決・言い回しの決定的な検査が合格するまで渡さない",
       "source": "./plugins/equipping",
       "category": "productivity"
     }
