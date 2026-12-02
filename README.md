@@ -16,6 +16,7 @@
 | [issue-understanding](plugins/issue-understanding/README.md) | 課題やバグ報告を理解し評価する記録を下書きする。報告者の主張と確かめた証拠を分け、判断は人に任せる |
 | [shaping-linear-work](plugins/shaping-linear-work/README.md) | Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する |
 | [partitioning](plugins/partitioning/README.md) | モジュールの契約、業務のコンテキスト、組織の決定権を、それぞれ別の要素から考え始めて決め、各責務と各性質がちょうど一つの単位に属するかを共通の検査で確かめる |
+| [eval-kit](plugins/eval-kit/README.md) | LLM アプリやエージェントの評価を、使える資源に合わせた段階（lite / standard / rigorous）で作り、監査し、保ち、ハーネスの指示を削れるかを前後の対比較で決める |
 <!-- plugins:end -->
 
 plugin の使い方は、それぞれの README を見てください。

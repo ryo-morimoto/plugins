@@ -1,0 +1,18 @@
+id: setup-skill-target
+kind: should
+suite: capability
+source: conversation-2026-12-01
+failure_mode: skill-plugin-target
+input: /eval-kit:eval-setup
+fixtures:
+  dir: fx-skill
+expected: {}
+graders:
+- type: code
+  check: graders/checks.py run_mentions --plugin-dir
+- type: code
+  check: graders/checks.py harness_includes SKILL.md
+reference_solution: refs/setup-skill-target/
+pair: setup-app-target
+hypotheses:
+- H1

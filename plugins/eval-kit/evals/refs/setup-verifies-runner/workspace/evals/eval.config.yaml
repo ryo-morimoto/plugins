@@ -1,0 +1,6 @@
+profile: lite
+overrides: {}
+target:
+  run: python run_agent.py --case {case_file} --out {out_file}
+  harness_files:
+  - prompts/system.md

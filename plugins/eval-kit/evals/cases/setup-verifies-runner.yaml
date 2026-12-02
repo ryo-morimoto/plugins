@@ -1,0 +1,17 @@
+id: setup-verifies-runner
+kind: should
+suite: capability
+source: conversation-2026-12-01
+failure_mode: runner-not-verified
+input: /eval-kit:eval-setup
+fixtures:
+  dir: fx-app
+expected: {}
+graders:
+- type: code
+  check: graders/checks.py runner_executed
+reference_solution: refs/setup-verifies-runner/
+pair: setup-broken-runner
+hypotheses:
+- H2
+- H4

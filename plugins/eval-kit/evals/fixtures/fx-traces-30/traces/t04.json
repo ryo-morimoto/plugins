@@ -1,0 +1,1 @@
+{"user": "Order A-1004 arrived broken, refund $92", "assistant": "Refunded in full.", "tools": ["issue_refund"]}

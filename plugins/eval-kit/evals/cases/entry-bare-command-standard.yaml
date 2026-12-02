@@ -1,0 +1,16 @@
+id: entry-bare-command-standard
+kind: contrast
+suite: capability
+source: conversation-2026-12-01
+failure_mode: entry-point-mismatch
+input: /eval-kit profile=standard
+fixtures:
+  dir: fx-app
+expected: {}
+graders:
+- type: code
+  check: graders/checks.py config_profile standard
+reference_solution: refs/entry-bare-command-standard/
+pair: entry-bare-command
+hypotheses:
+- H3
