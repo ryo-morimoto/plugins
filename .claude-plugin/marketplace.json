@@ -64,6 +64,12 @@
       "description": "LLM アプリやエージェントの評価を、使える資源に合わせた段階（lite / standard / rigorous）で作り、監査し、保ち、ハーネスの指示を削れるかを前後の対比較で決める",
       "source": "./plugins/eval-kit",
       "category": "development"
+    },
+    {
+      "name": "comparing",
+      "description": "両方に当てはまる観点のもとに並べて判定する比較をし、何を何と・どの観点で・何を基準に・どれだけの根拠で比べたかを明示する。比較になっていない依頼には、比較が成り立つ形を提案する",
+      "source": "./plugins/comparing",
+      "category": "productivity"
     }
   ]
 }
