@@ -6,7 +6,17 @@ claude plugin install pr-review@ryo-morimoto-plugins --scope user
 ```
 
 - `ryo-morimoto/plugins` の形は、内部で SSH（`git@github.com:…`）で clone されました。SSH の鍵が無い環境では、失敗する可能性があります。HTTPS の URL での追加は、試していません。
-- skill の自動起動（質問から、自動で選ばれるか）と、`evaluator` の実際の呼び出しは、未確認です。
+- skill の自動起動（質問から、自動で選ばれるか）は、未確認です。`evaluator` の呼び出しは、2026-11-20 に、3 回動いて、独立した確認の結果が返りました。
+
+更新するときは、次の 2 つを順に実行し、Claude Code を再起動します（2026-11-30 に、0.1.0 から 0.2.0 への更新で確認しました）。
+
+```
+claude plugin marketplace update ryo-morimoto-plugins
+claude plugin update pr-review@ryo-morimoto-plugins
+```
+
+- **版を上げていない変更は、更新で届きません。** 版は、`.claude-plugin/plugin.json` と `plugin.json` の 2 か所です。
+- 更新で置き換わるのは、その plugin の写しだけでした。他の plugin の版は、変わりませんでした。
 
 # pr-review
 
@@ -28,6 +38,7 @@ PR のレビューで、チームのメンタルモデル（システムの作�
 | `import-findings.py` | script | pr-tour の JSON 書き出しを、リポジトリの内容と照合してから、記録として取り込む |
 | `resolve-permalinks.py` | script | 固定リンクの行の存在と本文を確かめる（関連性は確かめない） |
 | `validate-records.py` | script | 記録が書式に合うかを検査する |
+| `write-records.py` | script | 記録を書く（`assess`、`draft`、`revise`、`approve`）。却下と投稿の記録は、まだ手で書く |
 | `render-review-html.py` | script | 下書きを、文や語句にコメントできる HTML にする（結果は「Copy for AI」で書き出す） |
 | `evaluator` | agent | 下書きを、基準に照らして独立に評価する（読み取り専用） |
 | `references/records.md` | 参照 | 記録の書式 |
@@ -82,7 +93,7 @@ PR のレビューで、チームのメンタルモデル（システムの作�
 
 `claude plugin validate` は、plugin と marketplace の両方で成功しました（2026-11-20）。静的な検査と、skill・agent の検出までで、実行時の挙動は検証していません。
 
-スクリプトのテストは、リポジトリの根で次のコマンドで実行します。2026-11-20 に、Python 3.9.6、3.14.10、3.15.2 のそれぞれで、120 件が通ることを確認しました（合成データのみ）。
+スクリプトのテストは、リポジトリの根で次のコマンドで実行します。2026-11-30 に、Python 3.9.6、3.14.10、3.15.2 のそれぞれで、144 件が通ることを確認しました（合成データのみ）。
 
 ```
 python3 -m unittest discover -s plugins/pr-review/tests -v
@@ -112,6 +123,6 @@ python3 -m unittest discover -s plugins/pr-review/tests -v
 14. （解決済み）pr-tour の実物の JSON 書き出し（2026-11-20、4 件）で、取り込み、検査、`code` の照合が通った。合成データとの違いと、実物で未確認の形（`side: left`、複数行の選択、複数行の本文、CRLF）は、`references/intake.md` に書いた。
 15. 3 部形式の適用範囲が、「中くらい以上」に限られる読み替えになっており、低めの指摘の書き方が未定義。この読み替えは、作者の解釈。 着手の条件: 低めの指摘を、実際に下書きするとき。
 16. `evaluator` の「読み取り専用」は文章上の指示で、`tools` に Bash が含まれるため、書き込みを機械的には防いでいない。論文や記事を取得する手段もなく、外部の根拠は `unverifiable` になる。 着手の条件: 2 つ目のツールで、実際に使うとき。
-17. skill の自動起動と、`evaluator` の呼び出しは、実際には試していない（インストールと skill の読み込みは、確認した）。Python は、3.9.6、3.14.10、3.15.2 でテストが通ることを確認した（それ以外は未確認）。
+17. skill の自動起動は、実際には試していない（インストール、skill の読み込み、`evaluator` の呼び出しは、確認した）。Python は、3.9.6、3.14.10、3.15.2 でテストが通ることを確認した（それ以外は未確認）。
 
 ライセンス: MIT（リポジトリの根の `LICENSE`）

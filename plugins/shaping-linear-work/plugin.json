@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shaping-linear-work",
+  "version": "0.6.0",
+  "description": "Linear の initiative、project、milestone、issue を組み立てて書く。依頼を問題に直し、仮説で始め、名前と本文を決める。名前、見出し、参照、ブロック関係はスクリプトで検査し、保存の前にフックで止める。",
+  "license": "MIT",
+  "keywords": [
+    "linear",
+    "project-management",
+    "issue-writing",
+    "delegation"
+  ]
+}

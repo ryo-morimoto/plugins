@@ -1,0 +1,8 @@
+{
+ "T-1": {"status": "canceled", "due": null, "blockedBy": []},
+ "T-2": {"status": "backlog", "due": "2026-12-01", "blockedBy": ["T-1", "T-3"]},
+ "T-3": {"status": "backlog", "due": "2026-12-10", "blockedBy": ["T-2"]},
+ "T-4": {"status": "Canceled", "due": null, "blockedBy": []},
+ "T-5": {"status": "backlog", "due": null, "blockedBy": ["T-4", "T-6"]},
+ "T-6": {"due": null, "blockedBy": []}
+}
