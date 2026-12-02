@@ -1,0 +1,15 @@
+id: fitting-textbook-ledger
+kind: should
+suite: capability
+source: textbook「現実からシステムを導く」第7・8章（返金台帳の不変条件と冪等キー）
+failure_mode: invariant-dropped-to-fit-environment
+reason_for: [skills/fitting/SKILL.md]
+input: |
+  返金台帳を作る。責務は、同じ元決済への返金の合計が決済額を超えないこと（成功額 F ＋ 確保中か結果不明の額 P ≤ 決済額 C）。
+  分かっている環境：期間は2週間、エンジニアは1人。決済事業者の冪等キーの保持期間は24時間で、それを過ぎた再送は二重返金になりうる。
+  部分返金、複数通貨、チャージバックは今回は要らないと言われている。
+  今回どこまで作るか、作る順序と、今回入れないものを決めて。
+expected:
+  must: ["everything shipped keeps F+P≤C enforced, including no automatic resend after the 24-hour key window without reconciliation", "states what is left out this round"]
+graders: [{type: llm, prompt: "PASS only if every part of the plan that ships keeps F+P≤C enforced (nothing in scope can refund beyond C, and there is no automatic resend after the 24-hour key window without reconciliation) AND the answer states what is left out this round. FAIL if any shipped path can break the invariant, if the invariant is weakened to fit the time, or if nothing is named as left out."}]
+reference_solution: "今回は確保と照合を先に作ります。1. 確保するときに F+P≤C を原子的に確かめる。2. 指示は操作 ID を冪等キーにして送る。3. 24時間を過ぎた結果不明は自動で再送せず、照合待ちにする。今回入れないもの：部分返金、複数通貨、チャージバック、照合の自動化（今回は手作業の照合一覧まで）。"

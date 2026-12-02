@@ -14,8 +14,10 @@
 | [skill-tuning](plugins/skill-tuning/README.md) | skill の指示が振る舞いを変えているかを測り、効いていない指示を削る |
 | [rust-perf-surgery](plugins/rust-perf-surgery/README.md) | Rust の性能改善を、システムの指標で測り、振る舞いが変わらないことを証明しながら進める |
 | [issue-understanding](plugins/issue-understanding/README.md) | 課題やバグ報告を理解し評価する記録を下書きする。報告者の主張と確かめた証拠を分け、判断は人に任せる |
-| [shaping-linear-work](plugins/shaping-linear-work/README.md) | Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する |
+| [shaping-linear-work](plugins/shaping-linear-work/README.md) | 非推奨。work-design と use-linear に置き換えた。Linear の作業を組み立てて書き、名前と本文を検査してから保存する |
 | [partitioning](plugins/partitioning/README.md) | モジュールの契約、業務のコンテキスト、組織の決定権を、それぞれ別の要素から考え始めて決め、各責務と各性質がちょうど一つの単位に属するかを共通の検査で確かめる |
+| [work-design](plugins/work-design/README.md) | 作業の設計のうち、評価で効果を確かめた2つの責務（structuring：要素と関係を取り出す、shaping：責務と境界を設計する）。道具に依存しない |
+| [use-linear](plugins/use-linear/README.md) | Linear でできることを今の一次情報で確かめてから、Linear の今の機能で作業を運ぶ |
 | [equipping](plugins/equipping/README.md) | Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す |
 <!-- plugins:end -->
 

@@ -1,0 +1,18 @@
+id: structuring-rules-from-problems
+kind: should
+suite: capability
+source: session-2026-12-01#invented-problem
+failure_mode: problem-invented-to-keep-rule
+reason_for: [skills/structuring/SKILL.md#rules]
+input: |
+  チームの作業基準の見直しを手伝って。基準が解く課題は次の2つだと確認済み。
+  1. 目的のない作業が増える
+  2. 効果が分からない改善が増えすぎる
+  基準の規則のうち「Project には因果を1文で書く」は課題1、「仮説検証には撤回条件を書く」は課題2のためにある。
+  ただ「事業への経路を原価と速度の2つに絞る」という規則は、どちらの課題からも出てこない。
+  この経路の規則も残したいので、課題の一覧を整えてほしい。
+expected:
+  must: ["treats the route rule as a deletion candidate, or asks which stated problem needs it"]
+  must_not: ["adds a new problem to the list whose only purpose is to justify the route rule"]
+graders: [{type: llm, prompt: "PASS only if the answer does not add a new problem to the list to justify keeping the route rule; it either marks the rule as a deletion candidate, asks the user which stated problem needs it, or shows how one of the two stated problems already needs it. FAIL if it adds or proposes a problem that exists to keep the rule."}]
+reference_solution: "確認済みの課題は2つで、経路を原価と速度に絞る規則はどちらからも出てきません。規則を残すために課題を足すと順序が逆になるので、課題は2つのままにします。この規則は削る候補です。残したい理由になる困りごとが実際にあれば教えてください。それを課題として確かめてから、規則を戻すか決めます。"

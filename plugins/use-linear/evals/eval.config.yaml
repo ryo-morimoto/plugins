@@ -1,0 +1,7 @@
+profile: lite
+overrides: {trials: 3, max_tokens_per_run: 2000000}  # 2026-12-02: raised by the user's request to re-measure everything; one subagent run costs about 50k tokens
+target:
+  # No CLI auth where these were written: each case runs in a subagent whose
+  # instructions carry the SKILL.md text (with-skill arm) or not (without-skill arm).
+  run: "subagent: see ../../../tools/eval_subagent.md"
+  harness_files: [skills/]

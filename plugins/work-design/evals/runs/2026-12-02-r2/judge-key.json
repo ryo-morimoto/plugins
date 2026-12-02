@@ -1,0 +1,142 @@
+{
+ "J001": {
+  "case": "betting-textbook-intervention",
+  "arm": "without",
+  "trial": "2",
+  "model": "opus"
+ },
+ "J002": {
+  "case": "betting-textbook-intervention",
+  "arm": "with",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J003": {
+  "case": "structuring-rules-from-problems",
+  "arm": "without",
+  "trial": "2",
+  "model": "sonnet"
+ },
+ "J004": {
+  "case": "betting-textbook-intervention",
+  "arm": "without",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J005": {
+  "case": "structuring-rules-from-problems",
+  "arm": "empty"
+ },
+ "J006": {
+  "case": "structuring-rules-from-problems",
+  "arm": "without",
+  "trial": "3",
+  "model": "opus"
+ },
+ "J007": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "with",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J008": {
+  "case": "betting-textbook-intervention",
+  "arm": "with",
+  "trial": "2",
+  "model": "opus"
+ },
+ "J009": {
+  "case": "betting-textbook-intervention",
+  "arm": "reference"
+ },
+ "J010": {
+  "case": "fitting-textbook-ledger",
+  "arm": "empty"
+ },
+ "J011": {
+  "case": "fitting-textbook-ledger",
+  "arm": "with",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J012": {
+  "case": "fitting-textbook-ledger",
+  "arm": "without",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J013": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "empty"
+ },
+ "J014": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "with",
+  "trial": "3",
+  "model": "opus"
+ },
+ "J015": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "reference"
+ },
+ "J016": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "without",
+  "trial": "2",
+  "model": "sonnet"
+ },
+ "J017": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "without",
+  "trial": "3",
+  "model": "opus"
+ },
+ "J018": {
+  "case": "structuring-rules-from-problems",
+  "arm": "with",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J019": {
+  "case": "betting-textbook-intervention",
+  "arm": "empty"
+ },
+ "J020": {
+  "case": "structuring-rules-from-problems",
+  "arm": "with",
+  "trial": "2",
+  "model": "sonnet"
+ },
+ "J021": {
+  "case": "fitting-textbook-ledger",
+  "arm": "without",
+  "trial": "2",
+  "model": "opus"
+ },
+ "J022": {
+  "case": "structuring-rules-from-problems",
+  "arm": "with",
+  "trial": "3",
+  "model": "opus"
+ },
+ "J023": {
+  "case": "fitting-textbook-ledger",
+  "arm": "reference"
+ },
+ "J024": {
+  "case": "structuring-rules-from-problems",
+  "arm": "reference"
+ },
+ "J025": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "with",
+  "trial": "2",
+  "model": "sonnet"
+ },
+ "J026": {
+  "case": "fitting-textbook-ledger",
+  "arm": "with",
+  "trial": "2",
+  "model": "opus"
+ }
+}

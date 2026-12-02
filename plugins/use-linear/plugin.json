@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "use-linear",
+  "version": "0.1.0",
+  "description": "Linear で何ができるかを、記憶ではなく今の一次情報で確かめてから、Linear の今の機能で作業を運ぶ。Linear かモデルが変わると、要る規則が変わる層。",
+  "license": "MIT",
+  "keywords": ["linear", "project-management", "documents"]
+}
