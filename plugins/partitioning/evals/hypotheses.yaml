@@ -1,0 +1,12 @@
+- id: H1
+  status: hypothesis
+  claim: "delegating-decisions がないと、決定権の設計で二重の拒否権（同じ決定に決める役割が二つ）を一部に残す。skill があると残さない。"
+  evidence: ["discount-approval: skill なしは sonnet・haiku とも 01-one-decider で不合格、skill ありは両方合格（2026-12-02、各 1 回）"]
+  cases: [discount-approval]
+  confirm: "discount-approval を sonnet で skill あり・なし各 3 回流す。"
+- id: H2
+  status: hypothesis
+  claim: "sonnet では contracting-modules、bounding-contexts、partitioning-responsibilities は結論を変えない。変わるのは形（割り当て表と検査の明示）と長さ（回答が約 3 割短い）。"
+  evidence: ["4 ケースで skill あり・なしとも全採点基準に合格。回答の平均は skill ありで約 4,400 字、なしで約 6,600 字（2026-12-02、各 1 回）"]
+  cases: [invariant-across-services, extract-pricing-module, one-customer-model, invoice-total-split]
+  confirm: "より難しいケース（skill なしが落ちるもの）を 1〜2 件足すか、measuring-skill-instructions で指示ごとの効果を測る。"
