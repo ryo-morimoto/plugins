@@ -1,0 +1,50 @@
+{
+ "Y01": {
+  "case": "fitting-assumption-broken",
+  "arm": "reference"
+ },
+ "Y02": {
+  "case": "fitting-assumption-broken",
+  "arm": "fitting--without-t5-opus"
+ },
+ "Y03": {
+  "case": "verify-capability",
+  "arm": "reference"
+ },
+ "Y04": {
+  "case": "verify-capability",
+  "arm": "verify--without-t4-sonnet"
+ },
+ "Y05": {
+  "case": "verify-capability",
+  "arm": "verify--without-t5-opus"
+ },
+ "Y06": {
+  "case": "verify-capability",
+  "arm": "empty"
+ },
+ "Y07": {
+  "case": "fitting-assumption-broken",
+  "arm": "empty"
+ },
+ "Y08": {
+  "case": "fitting-assumption-broken",
+  "arm": "fitting--without-t4-sonnet"
+ },
+ "Y09": {
+  "case": "verify-capability",
+  "arm": "verify--without-t2-sonnet"
+ },
+ "Y10": {
+  "case": "fitting-assumption-broken",
+  "arm": "fitting--without-t3-sonnet"
+ },
+ "Y11": {
+  "case": "verify-capability",
+  "arm": "verify--without-t3-sonnet"
+ },
+ "Y12": {
+  "case": "fitting-assumption-broken",
+  "arm": "fitting--without-t2-sonnet"
+ }
+}

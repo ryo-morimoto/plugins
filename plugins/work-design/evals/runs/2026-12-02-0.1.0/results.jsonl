@@ -1,0 +1,7 @@
+{"case": "fitting-assumption-broken", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "llm", "pass": true}
+{"case": "structuring-rules-from-problems", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "llm", "pass": true}
+{"case": "fitting-assumption-broken", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "llm", "pass": true}
+{"case": "structuring-rules-from-problems", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "llm", "pass": false}
+{"case": "shaping-mixed-responsibility", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "llm", "pass": true}
+{"case": "shaping-mixed-responsibility", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "llm", "pass": false}
+{"case": "routing", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "code", "pass": true, "detail": "11/11"}

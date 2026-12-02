@@ -49,7 +49,7 @@
     },
     {
       "name": "shaping-linear-work",
-      "description": "Linear の作業（initiative、project、milestone、issue）を組み立てて書き、名前と本文を検査してから保存する",
+      "description": "非推奨。work-design と use-linear に置き換えた。Linear の作業を組み立てて書き、名前と本文を検査してから保存する",
       "source": "./plugins/shaping-linear-work",
       "category": "productivity"
     },
@@ -58,6 +58,18 @@
       "description": "モジュールの契約、業務のコンテキスト、組織の決定権を、それぞれ別の要素から考え始めて決め、各責務と各性質がちょうど一つの単位に属するかを共通の検査で確かめる",
       "source": "./plugins/partitioning",
       "category": "development"
+    },
+    {
+      "name": "work-design",
+      "description": "作業の設計のうち、評価で効果を確かめた2つの責務（structuring：要素と関係を取り出す、shaping：責務と境界を設計する）。道具に依存しない",
+      "source": "./plugins/work-design",
+      "category": "productivity"
+    },
+    {
+      "name": "use-linear",
+      "description": "Linear でできることを今の一次情報で確かめてから、Linear の今の機能で作業を運ぶ",
+      "source": "./plugins/use-linear",
+      "category": "productivity"
     }
   ]
 }

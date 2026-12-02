@@ -1,0 +1,2 @@
+{"case": "fitting-assumption-broken", "check": "reference passes", "pass": true}
+{"case": "fitting-assumption-broken", "check": "do-nothing fails", "pass": false}

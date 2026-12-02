@@ -1,0 +1,8 @@
+{"case": "team-guide", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "verify-capability", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "verify-capability", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "team-guide", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "official-names", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "official-names", "check": "do-nothing fails", "arm": "empty", "pass": false}
+{"case": "no-copy", "check": "reference passes", "arm": "reference", "pass": true}
+{"case": "no-copy", "check": "do-nothing fails", "arm": "empty", "pass": false}

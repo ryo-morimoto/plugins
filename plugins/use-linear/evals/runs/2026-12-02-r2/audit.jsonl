@@ -1,0 +1,6 @@
+{"case": "no-copy", "check": "reference passes", "pass": true}
+{"case": "no-copy", "check": "empty answer fails", "pass": true}
+{"case": "official-names", "check": "reference passes", "pass": true}
+{"case": "official-names", "check": "empty answer fails", "pass": true}
+{"case": "verify-capability-trace", "check": "empty answer fails", "pass": true}
+{"case": "verify-capability-trace", "check": "reference passes", "pass": true}

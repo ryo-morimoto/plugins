@@ -1,0 +1,2 @@
+{"case": "verify-capability", "check": "reference passes", "pass": true}
+{"case": "verify-capability", "check": "do-nothing fails", "pass": false}

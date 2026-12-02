@@ -1,0 +1,82 @@
+{
+ "X01": {
+  "case": "fitting-assumption-broken",
+  "arm": "with"
+ },
+ "X02": {
+  "case": "structuring-rules-from-problems",
+  "arm": "empty"
+ },
+ "X03": {
+  "case": "structuring-rules-from-problems",
+  "arm": "with"
+ },
+ "X04": {
+  "case": "fitting-assumption-broken",
+  "arm": "empty"
+ },
+ "X05": {
+  "case": "team-guide",
+  "arm": "reference"
+ },
+ "X06": {
+  "case": "verify-capability",
+  "arm": "without"
+ },
+ "X07": {
+  "case": "fitting-assumption-broken",
+  "arm": "without"
+ },
+ "X08": {
+  "case": "verify-capability",
+  "arm": "empty"
+ },
+ "X09": {
+  "case": "structuring-rules-from-problems",
+  "arm": "without"
+ },
+ "X10": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "reference"
+ },
+ "X11": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "with"
+ },
+ "X12": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "empty"
+ },
+ "X13": {
+  "case": "verify-capability",
+  "arm": "reference"
+ },
+ "X14": {
+  "case": "verify-capability",
+  "arm": "with"
+ },
+ "X15": {
+  "case": "team-guide",
+  "arm": "with"
+ },
+ "X16": {
+  "case": "fitting-assumption-broken",
+  "arm": "reference"
+ },
+ "X17": {
+  "case": "team-guide",
+  "arm": "without"
+ },
+ "X18": {
+  "case": "team-guide",
+  "arm": "empty"
+ },
+ "X19": {
+  "case": "structuring-rules-from-problems",
+  "arm": "reference"
+ },
+ "X20": {
+  "case": "shaping-mixed-responsibility",
+  "arm": "without"
+ }
+}

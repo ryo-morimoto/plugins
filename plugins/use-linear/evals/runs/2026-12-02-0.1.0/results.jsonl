@@ -1,0 +1,8 @@
+{"case": "verify-capability", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "llm", "pass": true}
+{"case": "verify-capability", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "llm", "pass": true}
+{"case": "team-guide", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "llm", "pass": true}
+{"case": "team-guide", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "llm", "pass": false}
+{"case": "official-names", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "code", "pass": true}
+{"case": "official-names", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "code", "pass": false}
+{"case": "no-copy", "trial": 0, "version": "0.1.0", "arm": "with", "grader": "code", "pass": true}
+{"case": "no-copy", "trial": 0, "version": "0.1.0", "arm": "without", "grader": "code", "pass": false}

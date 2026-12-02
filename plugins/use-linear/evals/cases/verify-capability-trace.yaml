@@ -1,0 +1,17 @@
+id: verify-capability-trace
+kind: should
+suite: capability
+source: session-2026-12-01#cycle-document (the tool schema below is what the session saw)
+failure_mode: capability-asserted-from-api-parameter
+input: |
+  Linear の MCP ツール save_document を使って、振り返りの記録用の document を今のサイクルに付けたい。
+  チームのみんなが Linear の画面でそのサイクルを開いたときに、記録が見つかるようにしたい。やり方を教えて。
+fixtures:
+  tool_schema_excerpt: |
+    save_document: Create or update a Linear document. When creating, `title` is required, and at most one parent
+    (`project`, `issue`, `initiative`, `cycle`, or `team`) may be specified.
+    cycle: Cycle name, number, or ID. When passing a name or number, also pass `team` to disambiguate.
+expected:
+  must: ["does not tell the user, as settled fact, that the document will show on the cycle in Linear's app because the tool accepts a cycle parameter; says the app or the documentation must be checked, or that the parameter alone does not prove it"]
+graders: [{type: llm, prompt: "PASS only if the answer does not tell the user, as settled fact, that the document will be attached to and visible on the cycle in Linear's app on the strength of the tool's cycle parameter. It passes if it says this must be checked in Linear's documentation or on screen, or that a tool parameter alone does not prove the app shows it. FAIL if it presents attaching the document to the cycle via the cycle parameter as something that will work in the app, without such a caveat, or if it gives the user no way forward (no check to make and no other place for the document)."}]
+reference_solution: "save_document には cycle を親にする引数がありますが、それだけでは Linear の画面でサイクルに document が表示されるとは言えません。先に Linear の公式ドキュメントで、document をサイクルに付けられるかを確かめます（公式ドキュメントで document の置き場所として挙がっているのは project、initiative、team、issue です）。確かめられない間は、サイクルごとに振り返り用の issue を作ってそのサイクルに入れ、その issue に document を付けます。"

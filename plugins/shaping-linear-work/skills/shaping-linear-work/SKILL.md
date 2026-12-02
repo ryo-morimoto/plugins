@@ -1,6 +1,6 @@
 ---
 name: shaping-linear-work
-description: Shape, write, and check Linear work (initiatives, projects, milestones, issues) for people or agents. Use for any ticket, task, project, or roadmap request. Not for read-only lookups.
+description: "Deprecated: use the work-design plugin (structuring, shaping) and the use-linear plugin instead. Load only when the user names shaping-linear-work."
 ---
 - Write to Linear only after approval and a passing check: this skill's `scripts/lint_linear.py <dir>` (no argument prints the layout). Never state a guess as fact.
 - Reply in the user's language, write Linear in the workspace's. Headings below are `##`.
