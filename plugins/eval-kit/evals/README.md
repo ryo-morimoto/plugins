@@ -48,3 +48,7 @@ plugin のディレクトリで、`claude` にログインした環境で動か�
 - plugin の外（`/home/claude/eval-kit-evals`）から、plugin の中の `evals/` に移した。
 - `eval.config.yaml` の `plugin_dir` と、`run_case.sh` の `PLUGIN_DIR` の既定値を、作業環境の絶対パスから plugin のディレクトリ（相対）に変えた。
 - 作り直したあと、参照解と何もしない出力でコードの採点を流し直し、上の 4. と同じ結果になることを確かめた。
+
+## 0.3.1 で変えたこと
+
+`graders/llm_judge.py` は、判定役（`claude`）が失敗したときや YES / NO で始まらない応答のとき、合否を出さずに `{"pass": null, "error": ...}` と終了コード 2 を返します。0.2.0 の実行の結果（7/9）は、この変更の前の採点で出したものです。

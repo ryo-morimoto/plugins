@@ -92,6 +92,9 @@ def cmd_paired(a):
     key = lambda r: (r["case"], r.get("trial", 0))
     b = {key(r): bool(r["pass"]) for r in before}
     pairs = [(b[key(r)], bool(r["pass"]), r["case"]) for r in after if key(r) in b]
+    after_keys = {key(r) for r in after}
+    missing = sorted({k[0] for k in b if k not in after_keys})   # a crash or hang leaves no after result
+    n_missing = sum(1 for k in b if k not in after_keys)
     n = sum(1 for x, _, _ in pairs if x)   # only before-pass pairs can regress
     regress = sorted({c for x, y, c in pairs if x and not y})
     improve = sorted({c for x, y, c in pairs if y and not x})
@@ -99,6 +102,8 @@ def cmd_paired(a):
     need = needed(a.confidence, a.rate)
     if n_reg:
         verdict = "reject: some pairs passed before and failed after; restore half of the removed group and rerun"
+    elif n_missing:
+        verdict = f"undecided: {n_missing} before trials have no after result; rerun them before deciding"
     elif n < need:
         verdict = f"undecided: {n} before-pass pairs; need {need} with zero regressions"
     else:
@@ -109,6 +114,7 @@ def cmd_paired(a):
         "upper_bound_regression_rate": round(zero_fail_bound(n, a.confidence), 3) if n_reg == 0 else None,
         "verdict": verdict,
         "unpaired_after": len(after) - len(pairs),
+        "unpaired_before": n_missing, "cases_missing_after": missing,
     }, ensure_ascii=False, indent=1))
 
 
