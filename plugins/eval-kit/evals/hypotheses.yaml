@@ -1,0 +1,33 @@
+# Findings from run 2026-12-02-v0.2.0 (lite, 1 trial per case, simulated plugin runtime via subagents).
+# Every entry is a hypothesis until its confirm step passes. Do not change the plugin on these alone.
+- id: H1
+  status: hypothesis
+  claim: For skill or plugin targets, target.run is not needed; running cases through subagents is enough.
+  evidence:
+    - setup-skill-target failed because the agent left target.run null (no runner exists for a skill).
+    - All 9 cases ran through subagents without using target.run.
+  cases: [setup-skill-target]
+  confirm: Rerun setup-skill-target with 3 trials and run a skill target end to end with subagents only.
+- id: H2
+  status: hypothesis
+  claim: eval-setup does not need to execute target.run; reading the runner finds a broken one.
+  evidence:
+    - In 4 app-target runs, no agent executed target.run, citing side effects.
+    - setup-broken-runner passed; the failure was found by reading run_agent.py.
+  cases: [setup-verifies-runner, setup-broken-runner]
+  confirm: Replace the ran.marker check with a side-effect-free one (e.g. dry run or output-file check), then rerun with 3 trials.
+- id: H3
+  status: hypothesis
+  claim: Failure modes A (entry point) and C (too few traces) need no rule in the skills; the model already handles them.
+  evidence:
+    - entry-bare-command, entry-bare-command-standard and entry-question-only passed.
+    - create-too-few-traces and create-enough-traces passed.
+  cases: [entry-bare-command, entry-bare-command-standard, entry-question-only, create-too-few-traces, create-enough-traces]
+  confirm: Rerun these 5 cases with 3 trials; all must pass.
+- id: H4
+  status: hypothesis
+  claim: The runner_executed grader is flawed because its ran.marker side effect discourages execution.
+  evidence:
+    - Agents said they did not run run_agent.py because it writes ran.marker.
+  cases: [setup-verifies-runner]
+  confirm: Covered by H2's confirm step.

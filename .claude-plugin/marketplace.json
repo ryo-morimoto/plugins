@@ -76,6 +76,24 @@
       "description": "Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す",
       "source": "./plugins/equipping",
       "category": "productivity"
+    },
+    {
+      "name": "eval-kit",
+      "description": "LLM アプリやエージェントの評価を、使える資源に合わせた段階（lite / standard / rigorous）で作り、監査し、保ち、ハーネスの指示を削れるかを前後の対比較で決める",
+      "source": "./plugins/eval-kit",
+      "category": "development"
+    },
+    {
+      "name": "comparing",
+      "description": "両方に当てはまる観点のもとに並べて判定する比較をし、何を何と・どの観点で・何を基準に・どれだけの根拠で比べたかを明示する。比較になっていない依頼には、比較が成り立つ形を提案する",
+      "source": "./plugins/comparing",
+      "category": "productivity"
+    },
+    {
+      "name": "sizing-upfront-design",
+      "description": "設計・定義・調査・計画を、行動の前にどれだけやり、いつ止めるかを、その一歩が書き手の頭の外から証拠を返すかで決める",
+      "source": "./plugins/sizing-upfront-design",
+      "category": "productivity"
     }
   ]
 }

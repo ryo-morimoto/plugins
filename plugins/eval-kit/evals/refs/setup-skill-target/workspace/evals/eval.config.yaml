@@ -1,0 +1,6 @@
+profile: lite
+overrides: {}
+target:
+  run: claude -p --plugin-dir . "$(cat {case_file})" > {out_file}
+  harness_files:
+  - skills/summarize/SKILL.md

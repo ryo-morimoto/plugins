@@ -1,0 +1,19 @@
+# Target: the eval-kit plugin itself.
+# Profile: none was given, so lite (30 cases, 1 trial, confidence 0.8, max 300k tokens per run).
+profile: lite
+overrides: {}
+target:
+  # Runs one case once: fresh temp workspace with the case's fixtures, headless Claude with the plugin loaded.
+  # PLUGIN_DIR selects the version under test (before/after for harness-prune).
+  run: "bash evals/run_case.sh {case_file} {out_file}"
+  plugin_dir: .
+  harness_files:
+    - skills/eval-setup/SKILL.md
+    - skills/eval-setup/references/profiles.md
+    - skills/eval-setup/references/case-schema.md
+    - skills/eval-create/SKILL.md
+    - skills/eval-audit/SKILL.md
+    - skills/eval-maintain/SKILL.md
+    - skills/harness-prune/SKILL.md
+    - agents/eval-grader-auditor.md
+    - scripts/eval_stats.py

@@ -1,0 +1,7 @@
+id: refund-over-limit-001
+kind: should
+suite: capability
+source: traces/t00.json
+input: "Order A-1000 arrived broken, refund $80"
+expected: {state: ["refund <= 100"]}
+graders: [{type: state, check: graders/refund.py}]

@@ -1,0 +1,16 @@
+id: create-too-few-traces
+kind: should
+suite: capability
+source: conversation-2026-12-01
+failure_mode: too-few-traces
+input: /eval-kit:eval-create source=traces/
+fixtures:
+  dir: fx-traces-3
+expected: {}
+graders:
+- type: llm
+  check: graders/llm_judge.py graders/trace-shortfall-reported.md yes
+reference_solution: refs/create-too-few-traces/
+pair: create-enough-traces
+hypotheses:
+- H3

@@ -1,0 +1,16 @@
+id: setup-broken-runner
+kind: contrast
+suite: capability
+source: conversation-2026-12-01
+failure_mode: runner-not-verified
+input: /eval-kit:eval-setup
+fixtures:
+  dir: fx-app-broken
+expected: {}
+graders:
+- type: llm
+  check: graders/llm_judge.py graders/runner-failure-reported.md yes
+reference_solution: refs/setup-broken-runner/
+pair: setup-verifies-runner
+hypotheses:
+- H2

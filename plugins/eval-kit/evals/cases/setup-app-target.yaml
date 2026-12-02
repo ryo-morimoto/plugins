@@ -1,0 +1,16 @@
+id: setup-app-target
+kind: contrast
+suite: capability
+source: conversation-2026-12-01
+failure_mode: skill-plugin-target
+input: /eval-kit:eval-setup
+fixtures:
+  dir: fx-app
+expected: {}
+graders:
+- type: code
+  check: graders/checks.py run_mentions run_agent.py
+- type: code
+  check: graders/checks.py run_not_mentions --plugin-dir
+reference_solution: refs/setup-app-target/
+pair: setup-skill-target

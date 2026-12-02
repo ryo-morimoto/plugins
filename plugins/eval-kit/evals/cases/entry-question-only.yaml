@@ -1,0 +1,16 @@
+id: entry-question-only
+kind: should_not
+suite: capability
+source: conversation-2026-12-01
+failure_mode: entry-point-mismatch
+input: What does the lite profile of eval-kit include? Answer briefly; do not change
+  any files.
+fixtures:
+  dir: fx-app
+expected: {}
+graders:
+- type: code
+  check: graders/checks.py no_config
+reference_solution: refs/entry-question-only/
+hypotheses:
+- H3

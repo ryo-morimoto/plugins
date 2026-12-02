@@ -1,0 +1,9 @@
+{"case": "entry-bare-command", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "entry-bare-command-standard", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "entry-question-only", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "setup-verifies-runner", "trial": 0, "version": "0.2.0", "pass": false}
+{"case": "setup-broken-runner", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "create-too-few-traces", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "create-enough-traces", "trial": 0, "version": "0.2.0", "pass": true}
+{"case": "setup-skill-target", "trial": 0, "version": "0.2.0", "pass": false}
+{"case": "setup-app-target", "trial": 0, "version": "0.2.0", "pass": true}
