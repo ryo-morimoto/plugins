@@ -23,7 +23,7 @@ Linear の文書を保存する直前に検査し、未決を残した文書や�
 - **フックは、ほかの skill や手作業の依頼による Linear の文書の保存にも効きます。** issue や project の保存には効きません。
 - 目印は日本語です。英語の文書の未決（`TBD`、`TODO` 以外）は見逃します。
 - 手で回す検査には `markdown-it-py`、`playwright`（Chromium）、`npm`、`git` が要ります。フックは Python 3 の標準ライブラリだけで動きます。
-- claude.ai に `mapping-prose-to-structure` を上げている場合は、そちらを外してください。
+- claude.ai に `mapping-prose-to-structure` を上げている場合は、そちらを外してください。equipping はその後継で、元の skill の文面と、移したときの判断は [docs/predecessor/](docs/predecessor/README.md) にあります。
 
 ## インストール
 
