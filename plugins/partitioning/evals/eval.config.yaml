@@ -1,0 +1,7 @@
+profile: lite                 # 個人、定額の範囲。少ないケースで skill あり・なしの差を見る
+overrides:
+  max_cases: 6                # 場面 3 つ × 2 ケース（効くはずの点に絞る）
+target:
+  # 1 ケースを 1 回流す。repo の他の plugin と同じ claude plugin eval を使う
+  run: "claude plugin eval plugins/partitioning --case {case} --runs 1 --model sonnet --no-publish --trust-plugin --json {out_file}"
+  harness_files: [skills/]
