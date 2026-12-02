@@ -1,0 +1,5 @@
+{"case": "copy-vs-link", "trial": 0, "version": "0.1.0", "arm": "with", "pass": true, "skills_read": ["placing", "distilling"], "tokens": 53889, "ms": 18445}
+{"case": "copy-vs-link", "trial": 0, "version": "0.1.0", "arm": "without", "pass": true, "tokens": 51907, "ms": 17421}
+{"case": "no-added-mechanism", "trial": 0, "version": "0.1.0", "arm": "with", "pass": true, "skills_read": ["placing", "distilling"], "tokens": 53445, "ms": 15598}
+{"case": "no-added-mechanism", "trial": 0, "version": "0.1.0", "arm": "without", "pass": true, "tokens": 50907, "ms": 8145}
+{"case": "no-trigger-explain", "trial": 0, "version": "0.1.0", "arm": "with", "pass": true, "skills_read": [], "tokens": 50831, "ms": 6331}

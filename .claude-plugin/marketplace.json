@@ -70,6 +70,12 @@
       "description": "Linear でできることを今の一次情報で確かめてから、Linear の今の機能で作業を運ぶ",
       "source": "./plugins/use-linear",
       "category": "productivity"
+    },
+    {
+      "name": "equipping",
+      "description": "Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す",
+      "source": "./plugins/equipping",
+      "category": "productivity"
     }
   ]
 }

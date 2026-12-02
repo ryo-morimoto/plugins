@@ -31,3 +31,8 @@ Recorded verdicts for plugin and skill names (`plugins/naming/skills/tellman-nam
 | `contracting-modules` | keep | | rows 0, 1, 2, 4, 5, 6 checked: decides what a module hides and promises (contract); "modules" rules out legal contracts and outsourcing | 2026-12-02 |
 | `bounding-contexts` | keep | | rows 0, 1, 2, 4, 5, 6 checked: draws the range where a domain model and its words hold (bounded context) | 2026-12-02 |
 | `delegating-decisions` | keep | | rows 0, 1, 2, 4, 5, 6 checked: gives decision rights to roles or teams; sizing to cognitive load is carried by the body, not the name | 2026-12-02 |
+| `equipping` | keep | | rows 0, 1, 2, 4, 5, 6 checked: names the purpose (correct knowledge at the moment of action at the lowest total cost) that both skills serve; `provisioning` was rejected because a neighbouring codebase uses it for a usecase. Not a skill: a skill that only calls the two would be a layer whose sides share one purpose | 2026-12-02 |
+| `placing` | keep | | rows 0, 1, 2, 4, 5, 6 checked: decides where knowledge lives; used without writing a document too, so it is not merged into `distilling` | 2026-12-02 |
+| `distilling` | keep | `mapping-prose-to-structure` (claude.ai) | rows 0, 1, 5 checked: the old name named one means (structure); the purpose is keeping only the facts the action's questions need, densely | 2026-12-02 |
+| `placing` | removed | | not a naming verdict: the skill was removed in 0.2.0 because an eval showed no effect (plugins/equipping/README.md). The name stays reserved for the same purpose if it returns | 2026-12-02 |
+| `distilling` | removed | | not a naming verdict: the skill was removed in 0.3.0; a hook with an actionable message did the same work in an eval (plugins/equipping/README.md) | 2026-12-02 |

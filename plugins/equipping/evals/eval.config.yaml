@@ -1,0 +1,5 @@
+profile: lite
+overrides: {max_cases: 2, judge: haiku}
+target:
+  run: "claude plugin eval . --runs 1 --ablation with-without --model sonnet --no-publish --trust-plugin --max-cost-usd 1"
+  harness_files: [hooks/hooks.json, hooks/scripts/check_doc_write.py, scripts/check_doc.py]
