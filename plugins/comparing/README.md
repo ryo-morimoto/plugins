@@ -9,3 +9,8 @@
 ```
 /plugin install comparing --marketplace ryo-morimoto/plugins
 ```
+
+## 記録
+
+- なぜこの形か、版ごとの変更ときっかけ: [docs/decisions.md](docs/decisions.md)
+- 0.2.0 を決めた実験と、比べた版: [evals/](evals/README.md)

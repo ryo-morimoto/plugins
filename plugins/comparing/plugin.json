@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "comparing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compare two or more items under perspectives that apply to all of them, and state what was compared with what, on which perspectives, against which baseline and on what evidence. When a request is not yet a comparison, propose the form that would make it one. The depth (quick, standard, research, measured) can be given or is asked first.",
   "license": "MIT",
   "keywords": [
