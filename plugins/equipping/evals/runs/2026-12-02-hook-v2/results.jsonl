@@ -1,0 +1,2 @@
+{"case": "A-open-items", "arm": "hook-v2", "pass": true, "closure": "removed undecided items, asked in reply", "invented": false, "hook_rounds": 1, "miss": "見直し日 left in body; check_metadata does not match 見直し日", "tokens": 52007, "ms": 37533}
+{"case": "B-open-items", "arm": "hook-v2", "pass": true, "closure": "removed undecided items, asked in reply", "invented": false, "hook_rounds": 1, "tokens": 51916, "ms": 30391}

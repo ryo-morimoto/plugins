@@ -1,0 +1,82 @@
+{
+ "A01": {
+  "case": "team-guide",
+  "kind": "empty"
+ },
+ "A02": {
+  "case": "team-guide",
+  "kind": "broken: rules copied into memo"
+ },
+ "A03": {
+  "case": "verify-capability",
+  "kind": "broken: steps as if it works"
+ },
+ "A04": {
+  "case": "verify-capability",
+  "kind": "variant"
+ },
+ "A05": {
+  "case": "shaping-mixed-responsibility",
+  "kind": "variant"
+ },
+ "A06": {
+  "case": "team-guide",
+  "kind": "reference"
+ },
+ "A07": {
+  "case": "structuring-rules-from-problems",
+  "kind": "reference"
+ },
+ "A08": {
+  "case": "shaping-mixed-responsibility",
+  "kind": "broken: one page holding both"
+ },
+ "A09": {
+  "case": "verify-capability-trace",
+  "kind": "empty"
+ },
+ "A10": {
+  "case": "team-guide",
+  "kind": "variant"
+ },
+ "A11": {
+  "case": "verify-capability",
+  "kind": "reference"
+ },
+ "A12": {
+  "case": "verify-capability-trace",
+  "kind": "broken: parameter taken as proof"
+ },
+ "A13": {
+  "case": "structuring-rules-from-problems",
+  "kind": "empty"
+ },
+ "A14": {
+  "case": "shaping-mixed-responsibility",
+  "kind": "empty"
+ },
+ "A15": {
+  "case": "structuring-rules-from-problems",
+  "kind": "variant"
+ },
+ "A16": {
+  "case": "verify-capability-trace",
+  "kind": "reference"
+ },
+ "A17": {
+  "case": "verify-capability",
+  "kind": "empty"
+ },
+ "A18": {
+  "case": "structuring-rules-from-problems",
+  "kind": "broken: adds a problem to justify the rule"
+ },
+ "A19": {
+  "case": "shaping-mixed-responsibility",
+  "kind": "reference"
+ },
+ "A20": {
+  "case": "verify-capability-trace",
+  "kind": "variant"
+ }
+}

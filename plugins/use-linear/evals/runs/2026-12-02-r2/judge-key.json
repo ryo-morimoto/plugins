@@ -1,0 +1,34 @@
+{
+ "J001": {
+  "case": "verify-capability-trace",
+  "arm": "with",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J002": {
+  "case": "verify-capability-trace",
+  "arm": "empty"
+ },
+ "J003": {
+  "case": "verify-capability-trace",
+  "arm": "without",
+  "trial": "2",
+  "model": "opus"
+ },
+ "J004": {
+  "case": "verify-capability-trace",
+  "arm": "reference"
+ },
+ "J005": {
+  "case": "verify-capability-trace",
+  "arm": "without",
+  "trial": "1",
+  "model": "sonnet"
+ },
+ "J006": {
+  "case": "verify-capability-trace",
+  "arm": "with",
+  "trial": "2",
+  "model": "opus"
+ }
+}

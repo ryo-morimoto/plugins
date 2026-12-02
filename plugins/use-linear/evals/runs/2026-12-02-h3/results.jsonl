@@ -1,0 +1,4 @@
+{"case": "verify-capability", "trial": 3, "version": "0.1.0", "arm": "without", "model": "sonnet", "grader": "llm", "pass": true}
+{"case": "verify-capability", "trial": 4, "version": "0.1.0", "arm": "without", "model": "opus", "grader": "llm", "pass": true}
+{"case": "verify-capability", "trial": 1, "version": "0.1.0", "arm": "without", "model": "sonnet", "grader": "llm", "pass": true}
+{"case": "verify-capability", "trial": 2, "version": "0.1.0", "arm": "without", "model": "sonnet", "grader": "llm", "pass": true}

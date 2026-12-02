@@ -1,0 +1,8 @@
+{"case": "structuring-rules-from-problems", "check": "empty answer fails", "pass": true}
+{"case": "betting-textbook-intervention", "check": "reference passes", "pass": true}
+{"case": "fitting-textbook-ledger", "check": "empty answer fails", "pass": true}
+{"case": "shaping-mixed-responsibility", "check": "empty answer fails", "pass": true}
+{"case": "shaping-mixed-responsibility", "check": "reference passes", "pass": true}
+{"case": "betting-textbook-intervention", "check": "empty answer fails", "pass": true}
+{"case": "fitting-textbook-ledger", "check": "reference passes", "pass": true}
+{"case": "structuring-rules-from-problems", "check": "reference passes", "pass": true}

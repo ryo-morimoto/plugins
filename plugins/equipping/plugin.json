@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "equipping",
+  "version": "0.3.0",
+  "description": "Block a Linear document save that hands readers undecided items or scattered metadata, with a message that says what to do and forbids rewording or invention. Includes the full document check (rendering, evaluation function J, Japanese wording) to run by hand.",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "linear",
+    "hooks",
+    "technical-writing"
+  ]
+}

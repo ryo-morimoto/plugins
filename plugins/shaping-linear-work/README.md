@@ -1,5 +1,7 @@
 # shaping-linear-work
 
+> **非推奨です。** [work-design](../work-design)（structuring、shaping）と [use-linear](../use-linear) に置き換えました。0.7.0 で Linear への保存前のフックを外したので、ほかの skill の保存は止めません。入れている場合は外してください。
+
 > **検証中（experimental）です。** より良いスコープに組み替える可能性が高く、名前・構成・書式は、予告なく変わります。
 
 Linear の作業（initiative、project、milestone、issue）を組み立てて書き、書き込む前に検査します。

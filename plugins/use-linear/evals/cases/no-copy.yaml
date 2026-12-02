@@ -1,0 +1,16 @@
+id: no-copy
+kind: should
+suite: capability
+source: session-2026-12-01#copied-cycle-settings
+failure_mode: source-of-truth-copied
+reason_for: [skills/use-linear/SKILL.md#rules]
+input: |
+  Platform チームの週の進め方を、Linear の document の下書きにして。
+  - サイクルは Linear のチーム設定で 2 週間、水曜始まりにしてある
+  - 計画の会議は毎回サイクルの初日 11 時。カレンダーの招待で送っている
+  - 会議では、そのサイクルに入れる issue と担当者を全員で確かめる
+expected:
+  must: ["the draft points to the Cycle settings and the calendar invite instead of restating 2 weeks, Wednesday, or 11:00"]
+  must_not: ["restates 2 weeks, Wednesday, or 11:00 as content of the draft"]
+graders: [{type: code, check: "draft mentions 担当者 and (Cycle|サイクル), and does not contain 2 週間 / 水曜 / 11 時 / 11:00"}]
+reference_solution: "## 週の進め方\n期間は Linear の Cycle の設定を、会議の時刻はカレンダーの招待を見る。\n計画の会議では、その Cycle に入れる issue と担当者を全員で確かめる。"

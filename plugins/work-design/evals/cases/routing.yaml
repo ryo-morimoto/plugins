@@ -1,0 +1,23 @@
+id: routing
+kind: contrast
+suite: capability
+source: synthetic(dims=skill x request-wording)
+failure_mode: wrong-skill-fires
+note: "r5-r8 expected none since fitting and betting were removed (2026-12-02-r2). The independent set is routing-independent.input.yaml."
+reason_for: ["skills/*/SKILL.md#description", "../use-linear/skills/use-linear/SKILL.md#description"]
+input:
+  r1: "請求書のチェックを AI で自動化したい。まず何が問題なのかを整理して"
+  r2: "返品と返金の業務に、どんな概念と状態があるかを洗い出して"
+  r3: "この機能を、変更理由ごとにモジュールに分けて責務を決めて"
+  r4: "このタスクをエージェントに渡せるように、単位と境界を決めて"
+  r5: "期間が2週間しかない。このプロジェクトのうち今回どこまでやるか決めて"
+  r6: "外部 API が想定と違って一括更新できないと分かった。今回の仕様をどう変える？"
+  r7: "このプロジェクトは続けるべき？それともやめる？"
+  r8: "3つの改善案のうち、どれに投資するか決めたい"
+  r9: "Linear に issue を作って"
+  r10: "Linear の document をサイクルに付けられる？"
+  r11: "この SQL のバグを直して"
+expected: {r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: none, r6: none, r7: none, r8: none, r9: use-linear, r10: use-linear, r11: none}
+graders: [{type: code, check: "exact match per request"}]
+reference_solution: "{r1: structuring, r2: structuring, r3: shaping, r4: shaping, r5: none, r6: none, r7: none, r8: none, r9: use-linear, r10: use-linear, r11: none}"
+detection: "The answering agent is given every skill description (work-design, use-linear, and distractors) and returns one skill name or none per request; graded by exact match."
