@@ -18,6 +18,7 @@
 | [partitioning](plugins/partitioning/README.md) | モジュールの契約、業務のコンテキスト、組織の決定権を、それぞれ別の要素から考え始めて決め、各責務と各性質がちょうど一つの単位に属するかを共通の検査で確かめる |
 | [eval-kit](plugins/eval-kit/README.md) | LLM アプリやエージェントの評価を、使える資源に合わせた段階（lite / standard / rigorous）で作り、監査し、保ち、ハーネスの指示を削れるかを前後の対比較で決める |
 | [comparing](plugins/comparing/README.md) | 両方に当てはまる観点のもとに並べて判定する比較をし、何を何と・どの観点で・何を基準に・どれだけの根拠で比べたかを明示する。比較になっていない依頼には、比較が成り立つ形を提案する |
+| [sizing-upfront-design](plugins/sizing-upfront-design/README.md) | 設計・定義・調査・計画を、行動の前にどれだけやり、いつ止めるかを、その一歩が書き手の頭の外から証拠を返すかで決める |
 <!-- plugins:end -->
 
 plugin の使い方は、それぞれの README を見てください。

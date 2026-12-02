@@ -70,6 +70,12 @@
       "description": "両方に当てはまる観点のもとに並べて判定する比較をし、何を何と・どの観点で・何を基準に・どれだけの根拠で比べたかを明示する。比較になっていない依頼には、比較が成り立つ形を提案する",
       "source": "./plugins/comparing",
       "category": "productivity"
+    },
+    {
+      "name": "sizing-upfront-design",
+      "description": "設計・定義・調査・計画を、行動の前にどれだけやり、いつ止めるかを、その一歩が書き手の頭の外から証拠を返すかで決める",
+      "source": "./plugins/sizing-upfront-design",
+      "category": "productivity"
     }
   ]
 }

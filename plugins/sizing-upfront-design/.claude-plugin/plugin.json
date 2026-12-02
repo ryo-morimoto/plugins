@@ -1,0 +1,15 @@
+{
+  "name": "sizing-upfront-design",
+  "version": "0.1.0",
+  "description": "Decide how much design, definition, research or planning to do before acting, and when to stop, by asking whether each step returns evidence from outside the author's head.",
+  "author": {
+    "name": "Ryo Morimoto"
+  },
+  "keywords": [
+    "planning",
+    "design",
+    "incremental-delivery",
+    "perfectionism"
+  ],
+  "license": "MIT"
+}
