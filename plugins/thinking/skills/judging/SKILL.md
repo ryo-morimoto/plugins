@@ -1,6 +1,6 @@
 ---
 name: judging
-description: "Give a reasoned verdict on a thing or on two or more options, against stated criteria: which to pick, keep or drop it, what to ship as the default, whether and how to remove, rename or deprecate something others use, how to answer a feature request or an outside pull request, native or custom UI, whether a name or a division is right, how much to design first. Input: the thing or options. Output: a verdict per criterion and what would reverse it. Not when the user already chose, states a fact, or asks for facts; not code bugs (code-review)."
+description: "Give a verdict on a thing or between options. Use this skill whenever the user asks which one, whether to keep, drop, remove, rename or deprecate something, how to change something others already use, whether a plan or a new flag is right, what the default should be, how to answer a feature request or outside pull request, native or custom UI, or how much to design first - even a casual one-line question about writing, events or daily life (どっちがいい、これいる？、残すべき？、消したい、なんて返そう、どれにする). Not when the user already chose, or asks only for facts or a difference; not code bugs (code-review)."
 ---
 # Judging
 
