@@ -25,6 +25,9 @@ AUTHOR = "Ryo Morimoto"
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # Agent Skills の frontmatter（agentskills.io）。これ以外のキーは claude.ai と Skills API で拒否される
 SKILL_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+# Claude Code と pi だけが読むキー。人が /<name> で呼ぶ skill に付けると、説明が毎ターンの文脈に載らない。
+# claude.ai に上げるときは、この行を外す
+CALLED_BY_PERSON = "disable-model-invocation"
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 SEMVER = re.compile(r"\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?")
 README_START, README_END = "<!-- plugins:start -->", "<!-- plugins:end -->"
@@ -100,14 +103,14 @@ def problems() -> tuple[list[str], list[str]]:
         chars = 0
         for md in sorted((ROOT / where / "skills").glob("*/SKILL.md")):
             fm, s = frontmatter(md), md.parent.name
-            if extra := set(fm) - SKILL_KEYS:
+            if extra := set(fm) - SKILL_KEYS - {CALLED_BY_PERSON}:
                 errs.append(f"{where}/skills/{s}: 標準外の frontmatter {sorted(extra)}（claude.ai で拒否される）")
             if fm.get("name") != s or not NAME.fullmatch(s) or len(s) > 64:
                 errs.append(f"{where}/skills/{s}: name はディレクトリ名と同じで、小文字・数字・ハイフンの 64 字以内")
             desc = fm.get("description", "")
             if not desc or len(desc) > 1024:
                 errs.append(f"{where}/skills/{s}: description は 1〜1024 字（今 {len(desc)} 字）")
-            chars += len(desc)
+            chars += 0 if fm.get(CALLED_BY_PERSON) == "true" else len(desc)
         costs.append(f"{n}: skill {len(list((ROOT / where / 'skills').glob('*/SKILL.md')))} 個、説明 {chars} 字")
     return errs, costs
 

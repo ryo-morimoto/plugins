@@ -1,0 +1,1 @@
+Yes, plan your own picker. Your product is already inconsistent, since quick open cannot use the OS picker at all; five separate requests hit the same limit; and the injected preview hack broke in the last two OS updates. Stop adding to the hack now. Keep the custom picker close to native in look, keyboard shortcuts and permissions, and leave a way to open the OS one.

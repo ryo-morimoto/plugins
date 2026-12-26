@@ -8,12 +8,6 @@ target:
   run: "bash evals/run_case.sh {case_file} {out_file}"
   plugin_dir: .
   harness_files:
-    - skills/eval-setup/SKILL.md
-    - skills/eval-setup/references/profiles.md
-    - skills/eval-setup/references/case-schema.md
-    - skills/eval-create/SKILL.md
-    - skills/eval-audit/SKILL.md
-    - skills/eval-maintain/SKILL.md
-    - skills/harness-prune/SKILL.md
-    - agents/eval-grader-auditor.md
-    - scripts/eval_stats.py
+    - skills/evals/SKILL.md
+    - skills/evals/references/
+    - skills/evals/scripts/eval_stats.py

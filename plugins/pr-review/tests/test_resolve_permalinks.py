@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "skills" / "draft-review-comments" / "scripts" / "resolve-permalinks.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "skills" / "review-comments" / "scripts" / "resolve-permalinks.py"
 OWNER = "example-org"
 REPO = "sample-repo"
 MISSING_SHA = "0123456789abcdef0123456789abcdef01234567"

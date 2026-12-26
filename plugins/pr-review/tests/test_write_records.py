@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = PLUGIN_ROOT / "skills" / "draft-review-comments" / "scripts"
+SCRIPTS = PLUGIN_ROOT / "skills" / "review-comments" / "scripts"
 SCRIPT = SCRIPTS / "write-records.py"
 VALIDATE = SCRIPTS / "validate-records.py"
 STORE_VALID = PLUGIN_ROOT / "tests" / "fixtures" / "store-valid"

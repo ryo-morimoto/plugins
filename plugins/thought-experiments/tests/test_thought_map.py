@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "skills/mapping-thought-experiments/scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "skills/thought-experiment/map/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import thought_map  # noqa: E402

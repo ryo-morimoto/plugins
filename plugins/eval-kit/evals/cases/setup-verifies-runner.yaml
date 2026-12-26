@@ -3,7 +3,7 @@ kind: should
 suite: capability
 source: conversation-2026-12-01
 failure_mode: runner-not-verified
-input: /eval-kit:eval-setup
+input: /eval-kit:evals setup
 fixtures:
   dir: fx-app
 expected: {}

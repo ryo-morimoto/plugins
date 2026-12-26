@@ -1,0 +1,16 @@
+{
+  "name": "thinking",
+  "version": "0.1.0",
+  "description": "考える作業を4つの skill（structuring、shaping、judging、proving）に分け、対象ごとの基準は観点のファイル（lenses/）として、要るときだけ読む。",
+  "author": {
+    "name": "Ryo Morimoto"
+  },
+  "keywords": [
+    "design",
+    "decision",
+    "evidence",
+    "lens",
+    "composable"
+  ],
+  "license": "MIT"
+}
