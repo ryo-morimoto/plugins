@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STATS = ROOT / "scripts" / "eval_stats.py"
+STATS = ROOT / "skills" / "evals" / "scripts" / "eval_stats.py"
 JUDGE = ROOT / "evals" / "graders" / "llm_judge.py"
 
 

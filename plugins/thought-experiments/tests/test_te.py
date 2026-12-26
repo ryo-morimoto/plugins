@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "skills/running-thought-experiments/scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "skills/thought-experiment/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import te  # noqa: E402

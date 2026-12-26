@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = PLUGIN_ROOT / "skills" / "draft-review-comments" / "scripts" / "render-review-html.py"
+SCRIPT = PLUGIN_ROOT / "skills" / "review-comments" / "scripts" / "render-review-html.py"
 
 
 def load_module():

@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = PLUGIN_ROOT / "skills" / "draft-review-comments" / "scripts" / "import-findings.py"
+SCRIPT = PLUGIN_ROOT / "skills" / "review-comments" / "scripts" / "import-findings.py"
 FIXTURE = PLUGIN_ROOT / "tests" / "fixtures" / "pr-tour-export.json"
 PULL_DIR = Path("pulls") / "example-org" / "example-repo" / "12"
 ID_PATTERN = re.compile(r"\d{8}T\d{6}Z-[0-9a-f]{6}")

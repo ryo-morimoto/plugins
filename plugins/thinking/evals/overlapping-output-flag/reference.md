@@ -1,0 +1,1 @@
+Thanks, the pain is real. It overlaps with `--json`: today `--json | jq -c '.[]'` gives the same result. Rather than one more flag, I would accept a general `--output=json|jsonl`, with `--json` kept as an alias. Yes to your PR if it uses that name, adds tests for empty results and for streaming, and documents it in the README.

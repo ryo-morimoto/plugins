@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
-SCRIPT = TESTS.parent / "skills" / "draft-review-comments" / "scripts" / "validate-records.py"
+SCRIPT = TESTS.parent / "skills" / "review-comments" / "scripts" / "validate-records.py"
 FIXTURE = TESTS / "fixtures" / "store-valid"
 
 PR = "pulls/example-org/example-repo/12"

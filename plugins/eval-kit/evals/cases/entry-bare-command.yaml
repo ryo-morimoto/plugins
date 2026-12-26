@@ -3,7 +3,7 @@ kind: should
 suite: capability
 source: conversation-2026-12-01
 failure_mode: entry-point-mismatch
-input: /eval-kit
+input: /eval-kit:evals
 fixtures:
   dir: fx-app
 expected: {}

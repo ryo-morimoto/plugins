@@ -3,7 +3,7 @@
 `map.html` を、[mizchi/veriss](https://github.com/mizchi/veriss)（描画せずに、CSS と DOM から、全画面幅のレイアウト・アクセシビリティ・CSS の誤りを検査する）にかけます。文字の幅と高さは、veriss がフォントファイルから導きます（[ADR-0010](https://github.com/mizchi/veriss/blob/main/docs/adr/0010-font-derived-text-metrics.md)）。
 
 ```sh
-python3 ../../skills/mapping-thought-experiments/scripts/thought_map.py --root fixture render fixture/maps/all-states
+python3 ../../skills/thought-experiment/map/scripts/thought_map.py --root fixture render fixture/maps/all-states
 
 VERISS=<veriss の clone>/packages/veriss \
 FONT_JP=<NotoSansJP[wght].ttf> FONT_MONO=<NotoSansMono[wdth,wght].ttf> \

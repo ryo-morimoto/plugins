@@ -19,21 +19,20 @@
 2026-11-21 に、Claude Code 2.1.329 で、次のことを確かめました。
 
 - 一時的な設定ディレクトリ（`CLAUDE_CONFIG_DIR`）で、ローカルの clone を marketplace として追加し、`claude plugin install thought-experiments@ryo-morimoto-plugins --scope user` が通った。GitHub からの追加（上の行）は、main に入ってから試す。
-- `--plugin-dir` で読み込んだセッションで、2 つの skill が `thought-experiments:` の名前空間で見え、`/thought-experiments:mapping-thought-experiments maps/<name> <row>/<col>`（`map.html` の「コピー」と同じ形）で呼ぶと、引数のセルから始めて `running-thought-experiments` に引き継いだ。
+- `--plugin-dir` で読み込んだセッションで、2 つの skill が `thought-experiments:` の名前空間で見え、`/thought-experiments:thought-experiment maps/<name> <row>/<col>`（`map.html` の「コピー」と同じ形）で呼ぶと、引数のセルから始めて `running-thought-experiments` に引き継いだ。
 - 自動起動: 「この地図で次にどこを考えるべき？」では `mapping-thought-experiments` が、「思考実験しよう。もし〜」では `running-thought-experiments` が選ばれた（各 1 回）。
 
-claude.ai に同じ `running-thought-experiments` を上げていると、2 つが並んで見えます。どちらか一方にしてください。
+0.5.0 から、skill は `thought-experiment` 1 つで、人が `/thought-experiment` で呼んだときだけ動きます。上の記録は、2 つに分かれていた版のものです。
 
 ## 構成
 
 | 部品 | 種類 | 内容 |
 | --- | --- | --- |
-| `running-thought-experiments` | skill | 1 回の思考実験の手順。問いと用語の定義 → モードの選択 → 対立する案 → 条件を変える操作 → 結果への攻撃（英語で書かれ、利用者の言語で応答する） |
-| `mapping-thought-experiments` | skill | 複数の実験をまたぐ地図を作り、次の候補を出して選んでもらい、結論を書き戻す |
+| `thought-experiment` | skill（人が呼ぶ） | 入口。地図の指定があれば `map/guide.md` を、なければ 1 回の思考実験の手順を読む。1 回の手順は、問いと用語の定義 → モードの選択 → 対立する案 → 条件を変える操作 → 結果への攻撃（英語で書かれ、利用者の言語で応答する） |
+| `map/guide.md` | 参照 | 複数の実験をまたぐ地図を作り、次の候補を出して選んでもらい、結論を書き戻す |
 | `thought_map.py` | script | 地図の検査、候補の算出、`map.html` の生成（外部を読み込まない 1 枚の HTML） |
 | `assets/map.toml`、`assets/experiment.md` | 雛形 | 地図と、実験の記録 |
 
-`mapping-thought-experiments` は、実験の手順を `running-thought-experiments` に任せます。無くても動きますが、手順は簡略になります。
 
 ## 地図
 
@@ -41,7 +40,7 @@ claude.ai に同じ `running-thought-experiments` を上げていると、2 つ�
 
 - セルの状態を色と模様で見る（結論は塗り、仮説は斜線、未探索は破線の空白）
 - 次の候補を順位つきで見る。選ぶと、推論の前提になるセルが光る
-- 候補を Claude Code に渡すコマンド（`/thought-experiments:mapping-thought-experiments maps/<name> <row>/<col>`）をコピーする
+- 候補を Claude Code に渡すコマンド（`/thought-experiments:thought-experiment maps/<name> <row>/<col>`）をコピーする
 
 ```sh
 python3 <skill>/scripts/thought_map.py candidates maps/<name> # 次に考える候補
@@ -69,14 +68,13 @@ python3 <skill>/scripts/thought_map.py check                  # 形式と map.ht
 | --- | --- | --- |
 | 1 つの plugin に 2 つの skill | **採用** | 依存が片方向で弱く、一緒に入っているほうが劣化しない。使わない skill の負担は説明文 1 つ分 |
 | plugin を 2 つに分ける | 保留 | 地図だけ、実験だけを使う 2 つ目の使い手は、まだいない |
-| 1 つの skill に統合する | 不採用 | 時間の尺度が違う（1 セッションと、複数セッション）。実験の skill は読み込みを小さく保つ制限を持ち、地図の重さを毎回読ませたくない。代わりに、実験の状態から地図のセルへの対応を `mapping-thought-experiments` に明記した |
+| 1 つの skill に統合する | 2026-11-21 は不採用、2026-12-26 に採用 | 時間の尺度が違う（1 セッションと、複数セッション）。実験の skill は読み込みを小さく保つ制限を持ち、地図の重さを毎回読ませたくない。代わりに、実験の状態から地図のセルへの対応を明記した。0.5.0 で、入口だけを 1 つにし、地図の手順は呼ばれたときだけ読むようにして、この理由を保ったまま統合した |
 | さらに分解する（描画、軸の探し方を独立） | 不採用 | 2 つ目の使い手がいない（原則 5） |
 | 地図は公開しない | 不採用 | 公開すること自体が、元のリポジトリ以外での利用を作る。そのため、元のリポジトリ固有の前提（データ利用ポリシーの検査など）を外した |
 
 見直す条件:
 
 - 地図の描画や検査を、思考実験以外（設計の比較、調査の網羅など）で使いたくなったら、地図を独立させる。
-- `mapping-thought-experiments` が、ふつうの思考実験の依頼で誤って起動したら、説明文を絞るか、plugin を分ける。
 
 ## 未確認のこと
 

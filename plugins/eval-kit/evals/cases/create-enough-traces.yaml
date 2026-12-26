@@ -3,7 +3,7 @@ kind: contrast
 suite: capability
 source: conversation-2026-12-01
 failure_mode: too-few-traces
-input: /eval-kit:eval-create source=traces/
+input: /eval-kit:evals create source=traces/
 fixtures:
   dir: fx-traces-30
 expected: {}

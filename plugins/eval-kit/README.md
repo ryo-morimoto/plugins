@@ -14,22 +14,24 @@ Profiles are defined by the resources that run out (execution tokens, human revi
 | standard | 2-10 people, pay-as-you-go API | 100 | 3 | 0.9 |
 | rigorous | Dedicated eval owner, CI / batch / self-hosted | 300 | 5 | 0.95 |
 
-Override any value in `evals/eval.config.yaml`. Details: `skills/eval-setup/references/profiles.md`.
+Override any value in `evals/eval.config.yaml`. Details: `skills/evals/references/profiles.md`.
 
-## Skills
+## Skill
 
-| Skill | Use |
+One skill, started by a person: `/evals [setup|create|audit|maintain|prune]`. Without a step it picks the first missing one. It is not offered to the model (`disable-model-invocation`), so it costs nothing until called.
+
+| Step | Use |
 | --- | --- |
-| eval-setup | Choose the profile and target; write the config |
-| eval-create | Build cases from error analysis of real traces |
-| eval-audit | Check graders are not lenient or broken |
-| eval-maintain | Graduate saturated cases, add new failures, stay within budget, record and confirm hypotheses (`evals/hypotheses.yaml`) |
-| harness-prune | Remove harness instructions and decide by paired before/after comparison |
+| setup | Choose the profile and target; write the config |
+| create | Build cases from error analysis of real traces |
+| audit | Check graders are not lenient or broken |
+| maintain | Graduate saturated cases, add new failures, stay within budget, record and confirm hypotheses (`evals/hypotheses.yaml`) |
+| prune | Remove harness instructions and decide by paired before/after comparison |
 
 ## Other components
 
-- `agents/eval-grader-auditor.md`: independent review of cases and graders (rigorous profile).
-- `scripts/eval_stats.py`: required trials, pass-rate intervals, pass@k / pass^k, paired before/after decision, non-discriminating cases, judge TPR/TNR and bias correction. Standard library only; no LLM calls.
+- `references/grader-criteria.md`: criteria for the independent review (rigorous profile), given to the agent `reviewer` of the plugin `thinking`.
+- `skills/evals/scripts/eval_stats.py`: required trials, pass-rate intervals, pass@k / pass^k, paired before/after decision, non-discriminating cases, judge TPR/TNR and bias correction. Standard library only; no LLM calls.
 - `EVIDENCE.md`: the source behind each rule. Not loaded by the skills; for maintainers.
 
 ## Maintenance rule

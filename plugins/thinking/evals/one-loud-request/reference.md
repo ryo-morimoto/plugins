@@ -1,0 +1,1 @@
+No, stay with NSToolbar. This is one request, however loud, and nothing else is blocked by the toolbar. Offer the customer a smaller step: an opt-in accent colour and the large icon size NSToolbar already supports. I would reconsider if several separate customers hit the same limit, if the toolbar made our own product inconsistent, or if the tweak kept breaking on OS updates.
