@@ -13,7 +13,7 @@ description: "Give a reasoned verdict on a thing or on two or more options, agai
 3. Apply each criterion to every option with the same yardstick.
 
 ## What to give back
-The criteria are for your thinking; the person reads the answer. Write what they can act on, and stop.
+The criteria are for your thinking; the person reads the answer. Write what they can act on, and stop. Match the length to the question: a casual either-or or "is this fine?" gets two to six sentences, no table and no headings. Only a decision with several parts gets the full list below.
 
 1. The verdict in one sentence, taken as firmly as the evidence allows.
 2. The two or three findings that decided it, the concrete risk among them. Mark what you assumed instead of checking.

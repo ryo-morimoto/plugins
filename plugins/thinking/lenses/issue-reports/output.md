@@ -1,16 +1,14 @@
 # Output
 
-Produce two things, in the user's language.
+In the user's language, one short record a person can paste and act on. Usually under 40 lines.
 
-1. **The record**, as TOML, with only the parts for the kind. Field names stay as defined; values in the user's language.
-2. **A summary of at most 8 lines**:
-   - kind and stage reached, and the stage minimum still unmet
-   - the claim in why-did / why-didn't form (request: the problem, and the proposed solution)
-   - the strongest evidence and its check
-   - the top two open hypotheses with how to test (request: the top options, incl. workarounds)
-   - the one question to ask next, and to whom
-   - drafted judgments with confidence, marked as drafts
-   - what a human must decide
+1. **What can and cannot be said now**, in one or two sentences.
+2. **The claims**, each on its own line: what was said, what was observed, and where they disagree with each other.
+3. **Open hypotheses**, the top two or three, each with its cheapest test and what the result would mean (request: the options, including doing nothing and workarounds the tool already has). When a word has several readings, tie a hypothesis to each.
+4. **Questions** for the reporter, ready to send, the most telling first.
+5. **Drafted judgment** with its reason, marked as a draft, and what a human must decide.
+
+The fields in the other files tell you what to look for. Do not print them: no field whose value is "unknown", "not run" or "none", no stage numbers or field names. Print the full TOML record, all fields, only when the user asks for it or the repository already keeps such records.
 
 Rules:
 
@@ -18,4 +16,3 @@ Rules:
 - Refer to people by role (reporter, maintainer), not by name.
 - Mark every inference as an inference.
 - If you checked code or re-ran something, say exactly what, at which version.
-- If you stopped below stage 3, say what would raise it.
