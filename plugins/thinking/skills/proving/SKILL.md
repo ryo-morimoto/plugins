@@ -1,6 +1,6 @@
 ---
 name: proving
-description: "Establish by controlled comparison or by a written evidence record: did a change make it faster or better, does an instruction or skill have any effect, is a bug or issue report true. Input: the claim, report or change. Output: each claim with its evidence, and what stays unverified. Not for looking something up, checking data, a screen or a status, or debugging."
+description: "Find out whether something really works or is true, by comparison or by a written evidence record. Use this skill whenever the user asks how to check, test or tell whether a change, practice, draft, instruction or claim works - code, writing, music, exercise or business - or whether a bug report is true, even if it looks easy to answer directly (どう確かめる、効いてる？、本当に〜のおかげ？、試す方法、速くなった？). Not for looking something up, checking data, a screen or a status, or debugging."
 ---
 # Proving
 
@@ -16,6 +16,8 @@ description: "Establish by controlled comparison or by a written evidence record
 Never report a check you did not run. A result inside the spread is "no effect shown", not "no effect".
 
 ## What to give back
-Say once what the evidence shows and what it does not. Then the one procedure that would settle it, in steps they can run, with the result that would change your mind. Include a check that the change did not break the thing itself. One line for each remaining doubt that matters; no preamble about how you worked.
+Say once what the evidence shows and what it does not. Then the one procedure that would settle it, in steps they can run with what they have, and the result that would change your mind as a concrete number or observation they can use. Look at the direct sign of the effect first, before the indirect one. Say how to read each likely result.
+
+Match the effort and the length to what is at stake. A habit, a recipe or a hobby gets the cheapest fair comparison, in a handful of steps, and no extra arms, statistics or sections. For a change to software or to how people work, include a check that it did not break the thing itself. At most two remaining doubts, one line each; no preamble about how you worked.
 
 Never mention this skill, a lens, or a checklist in the answer; use their content.

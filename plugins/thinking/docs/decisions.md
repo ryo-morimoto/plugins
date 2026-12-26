@@ -24,6 +24,7 @@ skill の実行時には読み込みません。skill や観点を足すか削�
 | `partitioning-responsibilities` を、分けたあとの検査として `shaping` が必ず読む | 元の 3 つの skill の最後の手順だった | 検査が結果を変えないと分かる |
 | 調べものの skill は作らない | 要る場面が全体の 3 割あり、skill なしで足りている | 調べ方の同じ失敗が 2 回出る |
 | 答えに、観点や skill の名前、確かめていない項目の行を出さない | 出していた版は、伏せた比較で旧に負けた（[evals/README.md](../evals/README.md)） | 読む人が、使った基準を知りたがる |
+| `judging`・`shaping`・`proving` は日常の頼み方でも動かし、`structuring` は整理を頼まれたときだけ動かす | 前の 3 つは答えが良くなるか互角。`structuring` は悩みの相談で動かすと、伏せた比較で 9 対 23 と負けた（[evals/README.md](../evals/README.md)） | `structuring` を直した版が、見ていない題材で勝つ |
 | 元の本文は書き直さない | 測って残した規則が入っている | 観点ごとの測定で、効かないと分かる |
 
 ## skill そのものを残すか
