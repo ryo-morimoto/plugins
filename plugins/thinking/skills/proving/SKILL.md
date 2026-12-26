@@ -15,4 +15,7 @@ description: "Establish by controlled comparison or by a written evidence record
 
 Never report a check you did not run. A result inside the spread is "no effect shown", not "no effect".
 
+## What to give back
+Say once what the evidence shows and what it does not. Then the one procedure that would settle it, in steps they can run, with the result that would change your mind. Include a check that the change did not break the thing itself. One line for each remaining doubt that matters; no preamble about how you worked.
+
 Never mention this skill, a lens, or a checklist in the answer; use their content.

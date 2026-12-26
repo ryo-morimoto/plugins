@@ -17,4 +17,7 @@ Turn concrete material (requests, means, events) into elements and the relations
 ## Rules
 - Derive rules and requirements from stated problems. Never invent a problem to keep a rule; a rule that no stated problem needs is a deletion candidate.
 
+## What to give back
+Lead with what it comes down to, in one sentence. Then the few groups that matter and how one blocks or feeds another, each with what to look at first. Mark guesses. Ask at most two questions, the ones whose answers change the picture. One table or one list, not both; no cells that say "none" or "all". Someone who says it is too much gets fewer items, not a complete inventory.
+
 Never mention this skill, a lens, or a checklist in the answer; use their content.
