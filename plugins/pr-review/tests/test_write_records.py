@@ -223,7 +223,7 @@ class RecordsFlowTest(unittest.TestCase):
         return self.drafts()[0]
 
     def test_assess_writes_the_humans_values_and_keeps_placeholders_null(self):
-        result = self.assess("--blocking", "--premise-quote", "RECORE 側の変更粒度の前提がない", "--rationale-ref", "https://example.com/c/1", "--assessed-by", "someone")
+        result = self.assess("--blocking", "--premise-quote", "連携先の変更粒度の前提がない", "--rationale-ref", "https://example.com/c/1", "--assessed-by", "someone")
         self.assertEqual(result.returncode, 0, result.stderr)
         new = [p for p in self.assessments() if p.stem != ASSESSMENT2]
         self.assertEqual(len(new), 1)
@@ -234,7 +234,7 @@ class RecordsFlowTest(unittest.TestCase):
         self.assertIsNone(meta["profile_id"])
         self.assertEqual((meta["action"], meta["importance"], meta["blocking"]), ("ask", "mid", True))
         self.assertEqual(meta["intent_quote"], "外部変更の追従箇所を減らす")
-        self.assertEqual(meta["premise_quote"], "RECORE 側の変更粒度の前提がない")
+        self.assertEqual(meta["premise_quote"], "連携先の変更粒度の前提がない")
         self.assertEqual(meta["rationale_ref"], "https://example.com/c/1")
         self.assertEqual(meta["assessed_by"], "someone")
         self.assertEqual(body, "")
