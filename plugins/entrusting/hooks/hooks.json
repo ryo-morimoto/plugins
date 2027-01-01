@@ -1,0 +1,17 @@
+{
+  "description": "線（.agents/entrusting.json）を置いたリポジトリでだけ働く。始めに AI へ指示を渡し、取り込む直前に変更を線に当てる",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/entrusting-changes/scripts/entrust.py\" hook-start", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "if": "Bash(git *)", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/entrusting-changes/scripts/entrust.py\" hook-land", "timeout": 20 },
+          { "type": "command", "if": "Bash(gh *)", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/entrusting-changes/scripts/entrust.py\" hook-land", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

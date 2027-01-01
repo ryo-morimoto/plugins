@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>預ける範囲</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 20px 40px;background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.65 var(--font-sans,system-ui,"Hiragino Sans","Noto Sans JP",sans-serif)}
+  main{max-width:920px;margin:0 auto}
+  h1{font-size:22px;line-height:1.4;margin:0 0 6px}
+  h2{font-size:17px;margin:36px 0 4px}
+  p{margin:0 0 10px;max-width:46em}
+  .sub{color:var(--muted-foreground,#666)}
+  .bars{display:grid;gap:10px;margin:14px 0 6px}
+  .row{display:grid;grid-template-columns:5em 1fr;gap:12px;align-items:center}
+  .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--muted,#eee)}
+  .bar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;white-space:nowrap}
+  .k-ask{background:#b4431f;color:#fff}.k-verify{background:#d9a441;color:#201600}.k-pass{background:#3f7d6b;color:#fff}.k-slip{background:repeating-linear-gradient(45deg,#b4431f 0 6px,#7d2c12 6px 12px);color:#fff}.k-none{background:var(--muted,#ddd);color:var(--muted-foreground,#555)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted-foreground,#666);margin:4px 0 0}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .tier{margin-top:22px}
+  .tier>header{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--border,#ddd)}
+  .tier>header b{font-size:15px}
+  .ev{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--border,#e5e5e5)}
+  .ev .what{font-weight:600}
+  .ev .guard,.ev .gap{grid-column:1;font-size:13.5px;color:var(--muted-foreground,#666)}
+  .ev .gap{color:var(--foreground,#171717)}
+  .ev .gap b{color:var(--destructive,#b4231f)}
+  .ev select{grid-column:2;grid-row:1/span 4;align-self:start}
+  .tag{font-weight:400;font-size:12px;color:var(--muted-foreground,#666);margin-left:8px}
+  .moved .what::after{content:"動かした";font-weight:400;font-size:12px;margin-left:8px;color:var(--chart-1,#2563eb)}
+  select,button,textarea{font:inherit;color:inherit;background:var(--background,#fff);border:1px solid var(--input,#bbb);border-radius:var(--radius,8px)}
+  select{padding:6px 8px;max-width:13em}
+  button{padding:8px 14px;cursor:pointer;text-align:left}
+  button:hover{background:var(--accent,#f2f2f2);color:var(--accent-foreground,#171717)}
+  :focus-visible{outline:2px solid var(--ring,#2563eb);outline-offset:2px}
+  .empty{padding:10px 0;color:var(--muted-foreground,#888);font-size:13.5px}
+  details{margin-top:10px}summary{cursor:pointer;padding:6px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--border,#e5e5e5);vertical-align:top}
+  th{font-weight:600}td.n{white-space:nowrap}
+  .scroll{overflow-x:auto}
+  .q{padding:16px 0;border-bottom:1px solid var(--border,#e5e5e5)}
+  .q p{font-weight:600}
+  .ch{display:grid;gap:8px;max-width:34em}
+  .ch button[aria-pressed=true]{border-color:var(--foreground,#171717);box-shadow:inset 0 0 0 1px var(--foreground,#171717)}
+  .ans{margin-top:12px;padding-left:14px;border-left:3px solid #3f7d6b}
+  .ans.miss{border-color:#b4431f}
+  .ans small{display:block;color:var(--muted-foreground,#666)}
+  textarea{width:100%;min-height:92px;padding:10px;font-size:14px;margin:6px 0 8px}
+  @media(max-width:600px){.ev{grid-template-columns:1fr}.ev select{grid-column:1;grid-row:auto;margin-top:6px}.row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body><main>
+  <h1 id="title"></h1>
+  <p id="summary"></p>
+  <p class="sub" id="status"></p>
+
+  <h2>この線にすると、あなたは何回呼ばれるか</h2>
+  <p class="sub" id="range"></p>
+  <div class="bars" id="bars" aria-live="polite"></div>
+  <div class="legend" id="legend"></div>
+
+  <h2>起きたら困ること</h2>
+  <p class="sub">扱いが違うと思う物だけ、右で動かしてください。上の数がその場で変わります。</p>
+  <div id="tiers"></div>
+
+  <h2 id="difft">今と扱いが変わる変更</h2>
+  <div id="diff"></div>
+
+  <h2>結果を予想できるか</h2>
+  <p class="sub">ほかの判断がこの上に載る動きです。先に選ぶと、実際の動きが出ます。</p>
+  <div id="predict"></div>
+
+  <h2>会話に返す</h2>
+  <p class="sub">動かした所と予想の結果です。そのまま貼ると、線に反映できます。</p>
+  <textarea id="reply" readonly aria-label="会話に貼る文"></textarea>
+  <button id="copy">コピーする</button> <span id="copied" class="sub" role="status"></span>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const { line, cs, seen = {} } = DATA, first = Object.fromEntries(line.events.map((e) => [e.id, e.tier])), tier = { ...first }, picked = {};
+const T = { A: ["先に聞く", "戻せない。起きないようにする"], B: ["別の確認を通す", "戻せるが、気づけない"], C: ["任せる", "すぐ気づけて、戻せる"], D: ["気にしない", "誰も困らない。見つけたら直す"] };
+const K = { ask: "あなたに聞く", verify: "別の確認を通す", pass: "そのまま通す", slip: "聞く場所だが、門を通っていない", none: "判定されずに入った" };
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const closed = Object.fromEntries(line.events.map((e) => [e.id, !!e.closed]));
+const to = (c) => { const t = c.e.map((id) => tier[id]).sort()[0]; return !t || t === "A" && c.e.some((id) => tier[id] === "A" && !closed[id]) ? "ask" : t === "A" ? "verify" : t === "B" ? "verify" : "pass"; };
+const now = (c) => ({ ask: "ask", gate: "pass", slip: "slip", none: "none" })[c.today];
+function bar(name, f, keys) {
+  const b = el("div", { className: "bar" });
+  for (const k of keys) { const n = cs.filter((c) => f(c) === k).length; if (n) { const s = el("span", { className: "k-" + k, textContent: n, title: `${K[k]} ${n} 件` }); s.style.flex = n; b.append(s); } }
+  b.setAttribute("role", "img"); b.setAttribute("aria-label", name + ": " + keys.map((k) => `${K[k]} ${cs.filter((c) => f(c) === k).length} 件`).join("、"));
+  return el("div", { className: "row" }, el("span", { textContent: name }), b);
+}
+function draw() {
+  $("bars").replaceChildren(...(line.today ? [bar("今", now, ["ask", "slip", "pass", "none"])] : []), bar("この線", to, ["ask", "verify", "pass"]));
+  $("tiers").replaceChildren(...Object.entries(T).map(([t, [name, why]]) => {
+    const es = line.events.filter((e) => tier[e.id] === t);
+    return el("section", { className: "tier" }, el("header", {}, el("b", { textContent: name }), el("span", { className: "sub", textContent: why })),
+      ...(es.length ? es.map((e) => {
+        const s = el("select", { ariaLabel: `「${e.what}」の扱い` }, ...Object.entries(T).map(([v, [n]]) => el("option", { value: v, textContent: n, selected: v === t })));
+        s.onchange = () => { tier[e.id] = s.value; draw(); document.querySelector(`[data-e="${e.id}"] select`).focus(); };
+        const r = el("div", { className: "ev" + (tier[e.id] !== first[e.id] ? " moved" : "") }, el("div", { className: "what" }, e.what, ...(e.guess ? [el("span", { className: "tag", textContent: "推測" })] : []), ...(e.closed ? [el("span", { className: "tag", textContent: "機械で塞いである" })] : [])), s, el("div", { className: "guard", textContent: "今の守り: " + e.guard }));
+        r.dataset.e = e.id;
+        const x = seen[e.id];
+        if (x) r.append(el("div", { className: "guard", textContent: `預けてから: ${x.n} 件、後で見つかった間違い ${x.misses} 件` + (x.worst === null ? "" : `（失敗率は高くて ${x.worst}%）`) }));
+        if (e.gap) r.append(el("div", { className: "gap" }, el("b", { textContent: "抜け: " }), `${e.gap}。直し方: ${e.fix}。`));
+        return r;
+      }) : [el("div", { className: "empty", textContent: "ここに置いた物はありません" })]));
+  }));
+  const rows = cs.filter((c) => !line.today ? to(c) === "ask" : c.today === "slip" || (c.today === "ask" ? to(c) !== "ask" : to(c) === "ask"));
+  const label = Object.fromEntries(line.events.map((e) => [e.id, e.what]));
+  const worst = (c) => { const t = c.e.map((i) => tier[i]).sort()[0]; return c.e.filter((i) => tier[i] === t).map((i) => label[i]).join("、") || "当たる出来事が無い"; };
+  const table = el("table", {}, el("tr", {}, ...["変更", ...(line.today ? ["今", "この線"] : []), "理由"].map((x) => el("th", { textContent: x }))),
+    ...rows.map((c) => el("tr", {}, el("td", { textContent: `${c.s} (${c.id})` }), ...(line.today ? [now(c), to(c)].map((k) => el("td", { className: "n", textContent: K[k] })) : []), el("td", { textContent: worst(c) }))));
+  const open = $("diff").querySelector("details")?.open;
+  $("diff").replaceChildren(el("details", { open: !!open }, el("summary", { textContent: `${rows.length} 件を見る` }), el("div", { className: "scroll" }, table)));
+  reply();
+}
+function reply() {
+  const moved = line.events.filter((e) => tier[e.id] !== first[e.id]).map((e) => `- 「${e.what}」を「${T[first[e.id]][0]}」から「${T[tier[e.id]][0]}」へ`);
+  const ps = (line.predict ?? []).flatMap((p, i) => i in picked ? [`- ${picked[i] === p.answer ? "合っていた" : "外れた"}: ${p.ask}`] : []);
+  $("reply").value = `預ける範囲への返事\n${moved.length ? moved.join("\n") : "- 段は、このままでよい"}${ps.length ? `\n予想の結果\n${ps.join("\n")}` : ""}`;
+}
+function cards() {
+  $("predict").replaceChildren(...(line.predict ?? []).map((p, i) => {
+    const box = el("div", { className: "q" }, el("p", { textContent: p.ask })), ch = el("div", { className: "ch" });
+    p.choices.forEach((c, n) => {
+      const b = el("button", { type: "button", textContent: c, ariaPressed: String(picked[i] === n), disabled: i in picked });
+      b.onclick = () => { picked[i] = n; cards(); reply(); };
+      ch.append(b);
+    });
+    box.append(ch);
+    if (i in picked) { const ok = picked[i] === p.answer; box.append(el("div", { className: "ans" + (ok ? "" : " miss"), role: "status" }, el("b", { textContent: ok ? "予想どおりです。" : `実際は「${p.choices[p.answer]}」です。` }), ` ${p.actual}`, el("small", { textContent: `確かめた所: ${p.proof}` }))); }
+    return box;
+  }));
+}
+if (!line.today) $("difft").textContent = "あなたに聞くことになる変更";
+$("title").textContent = line.title; $("summary").textContent = line.summary; $("status").textContent = line.status;
+$("range").textContent = `過去の変更 ${cs.length} 件に当てた数です。場所だけで見た下限なので、実際はこれより重く扱うことがあります。`;
+$("legend").replaceChildren(...Object.entries(K).filter(([k]) => line.today || !["slip", "none"].includes(k)).map(([k, v]) => el("span", {}, el("i", { className: "k-" + k }), v)));
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("reply").value); $("copied").textContent = "コピーしました"; } catch { $("reply").select(); $("copied").textContent = "選びました。コピーして貼ってください"; } };
+draw(); cards();
+</script>
+</body>
+</html>
