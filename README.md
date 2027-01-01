@@ -12,6 +12,7 @@
 | [thought-experiments](plugins/thought-experiments/README.md) | 思考実験を一緒に回し、問いの空間の地図で、空いているところと次の推論の方向を選べるようにする。人が /thought-experiment で呼ぶ |
 | [equipping](plugins/equipping/README.md) | Linear の文書の保存の直前に、未決と散らばった文書の情報を検査して止め、決まっていない項目は外して利用者に聞くよう促す |
 | [eval-kit](plugins/eval-kit/README.md) | LLM アプリ、エージェント、skill の評価を、使える資源に合わせた深さで作り、監査し、保ち、ハーネスの指示を削れるかを決める。人が /evals で呼ぶ |
+| [entrusting](plugins/entrusting/README.md) | 変更を AI に預けながら、手綱を離さない。起きたら困ることから預ける範囲の線を引き、取り込む直前に効かせ、預けた後の実績で広げるか戻す |
 <!-- plugins:end -->
 
 plugin の使い方は、それぞれの README を見てください。

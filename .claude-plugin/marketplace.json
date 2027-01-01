@@ -34,6 +34,12 @@
       "description": "LLM アプリ、エージェント、skill の評価を、使える資源に合わせた深さで作り、監査し、保ち、ハーネスの指示を削れるかを決める。人が /evals で呼ぶ",
       "source": "./plugins/eval-kit",
       "category": "development"
+    },
+    {
+      "name": "entrusting",
+      "description": "変更を AI に預けながら、手綱を離さない。起きたら困ることから預ける範囲の線を引き、取り込む直前に効かせ、預けた後の実績で広げるか戻す",
+      "source": "./plugins/entrusting",
+      "category": "development"
     }
   ]
 }
